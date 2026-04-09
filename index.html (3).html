@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentals of Biostatistics — Interactive Course</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --surface3: #252535;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text: #e8e6f0;
+    --text2: #9995b0;
+    --text3: #5c5878;
+    --accent: #7c6af7;
+    --accent2: #a594ff;
+    --accent3: #3d3470;
+    --teal: #29d4a8;
+    --teal-dim: #0e3d31;
+    --coral: #f07060;
+    --coral-dim: #3d1a14;
+    --amber: #f0b840;
+    --amber-dim: #3d2e0a;
+    --green: #60d060;
+    --green-dim: #0e2e0e;
+    --blue: #60a8f0;
+    --blue-dim: #0e2040;
+    --font-serif: 'Lora', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    color: var(--accent2);
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-sub {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 0;
+  }
+
+  .sidebar-nav::-webkit-scrollbar { width: 4px; }
+  .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+  .sidebar-nav::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  .chapter-group { margin-bottom: 4px; }
+
+  .chapter-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text2);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+    padding: 8px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s;
+    line-height: 1.3;
+  }
+
+  .chapter-btn:hover { color: var(--text); background: var(--surface2); }
+  .chapter-btn.active { color: var(--accent2); background: rgba(124,106,247,0.12); }
+
+  .chapter-btn .ch-num {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text3);
+    min-width: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  .chapter-btn.active .ch-num { color: var(--accent); }
+
+  .chapter-btn .ch-icon { font-size: 14px; min-width: 20px; text-align: center; }
+
+  /* MAIN */
+  #main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .main-header {
+    padding: 20px 32px 0;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 0;
+  }
+
+  .tab-nav {
+    display: flex;
+    gap: 0;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text3);
+    padding: 16px 18px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    font-weight: 400;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent2); border-bottom-color: var(--accent); }
+
+  .content-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px;
+  }
+  .content-area::-webkit-scrollbar { width: 6px; }
+  .content-area::-webkit-scrollbar-track { background: transparent; }
+  .content-area::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  /* CHAPTER CONTENT */
+  .chapter-hero {
+    margin-bottom: 32px;
+  }
+
+  .chapter-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(124,106,247,0.15);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .chapter-title {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .chapter-desc {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.7;
+    max-width: 680px;
+  }
+
+  /* CONCEPT CARDS */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .concept-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--card-accent, var(--accent));
+    opacity: 0.6;
+  }
+  .concept-card:hover {
+    border-color: var(--border2);
+    background: var(--surface2);
+    transform: translateY(-1px);
+  }
+
+  .concept-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .concept-card p {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .card-icon {
+    font-size: 16px;
+  }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: var(--accent2);
+    overflow-x: auto;
+  }
+
+  .formula-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+
+  /* INTERACTIVE SECTION */
+  .interactive-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 24px 0;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SLIDERS */
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .slider-label {
+    font-size: 13px;
+    color: var(--text2);
+    min-width: 140px;
+  }
+
+  input[type=range] {
+    flex: 1;
+    height: 4px;
+    -webkit-appearance: none;
+    background: var(--surface3);
+    border-radius: 4px;
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .slider-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent2);
+    min-width: 50px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* CANVAS */
+  canvas {
+    display: block;
+    width: 100%;
+    max-height: 240px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* STATS DISPLAY */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .stat-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* AI CHAT */
+  #ai-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 80px);
+    overflow: hidden;
+  }
+
+  .ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .ai-messages::-webkit-scrollbar { width: 4px; }
+  .ai-messages::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  .msg {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .msg-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .msg-avatar.ai { background: rgba(124,106,247,0.2); color: var(--accent2); }
+  .msg-avatar.user { background: rgba(41,212,168,0.2); color: var(--teal); }
+
+  .msg-body {
+    flex: 1;
+  }
+  .msg-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text3);
+    margin-bottom: 6px;
+  }
+  .msg-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .msg-text p { margin-bottom: 10px; }
+  .msg-text p:last-child { margin-bottom: 0; }
+  .msg-text strong { color: var(--accent2); font-weight: 500; }
+  .msg-text code { background: var(--surface3); padding: 2px 6px; border-radius: 4px; font-size: 12px; color: var(--teal); }
+
+  .typing-indicator { display: flex; gap: 4px; align-items: center; padding: 4px 0; }
+  .typing-dot { width: 6px; height: 6px; background: var(--text3); border-radius: 50%; animation: typingBounce 1.2s infinite; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-6px)} }
+
+  .ai-input-area {
+    border-top: 1px solid var(--border);
+    padding: 16px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+  }
+
+  .ai-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    resize: none;
+    min-height: 40px;
+    max-height: 120px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .ai-input:focus { border-color: var(--accent); }
+  .ai-input::placeholder { color: var(--text3); }
+
+  .ai-send-btn {
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    height: 40px;
+  }
+  .ai-send-btn:hover { background: var(--accent2); }
+  .ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .quick-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 20px 12px;
+  }
+
+  .qq-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--font-sans);
+  }
+  .qq-btn:hover { border-color: var(--accent); color: var(--accent2); }
+
+  /* QUIZ SECTION */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-question {
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quiz-opt {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text2);
+    text-align: left;
+    transition: all 0.15s;
+    font-family: var(--font-sans);
+  }
+  .quiz-opt:hover { border-color: var(--border2); color: var(--text); }
+  .quiz-opt.correct { border-color: var(--teal); color: var(--teal); background: var(--teal-dim); }
+  .quiz-opt.wrong { border-color: var(--coral); color: var(--coral); background: var(--coral-dim); }
+  .quiz-opt:disabled { cursor: not-allowed; }
+
+  .quiz-explanation {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: var(--surface3);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    display: none;
+  }
+  .quiz-explanation.show { display: block; }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--surface3);
+    border-radius: 4px;
+    height: 3px;
+    margin: 4px 0 0;
+  }
+  .progress-bar-fill {
+    height: 3px;
+    border-radius: 4px;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+
+  /* CHAPTER SECTIONS */
+  .chapter-section {
+    margin-bottom: 28px;
+  }
+
+  .section-heading {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-body {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.75;
+  }
+
+  .section-body p { margin-bottom: 12px; }
+
+  /* Example box */
+  .example-box {
+    background: var(--teal-dim);
+    border: 1px solid rgba(41,212,168,0.2);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+  .example-box-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  /* key-term */
+  .key-term {
+    color: var(--amber);
+    font-weight: 500;
+  }
+
+  /* tag pill */
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+    margin: 2px;
+  }
+  .pill-purple { background: rgba(124,106,247,0.18); color: var(--accent2); }
+  .pill-teal { background: rgba(41,212,168,0.15); color: var(--teal); }
+  .pill-amber { background: rgba(240,184,64,0.15); color: var(--amber); }
+
+  /* Mobile toggle */
+  .mob-toggle { display: none; }
+
+  @media (max-width: 768px) {
+    #sidebar { position: fixed; left: -280px; top: 0; height: 100vh; z-index: 50; transition: left 0.25s; }
+    #sidebar.open { left: 0; }
+    .mob-toggle { display: flex; align-items: center; gap: 8px; background: none; border: none; color: var(--text2); font-size: 13px; cursor: pointer; padding: 12px 16px; }
+    .content-area { padding: 20px 16px; }
+  }
+
+  /* Table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 16px 0;
+  }
+  .data-table th {
+    background: var(--surface2);
+    color: var(--text3);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .data-table tr:hover td { background: var(--surface2); }
+
+  /* Normal distribution visual */
+  #normalCanvas { background: transparent; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">Fundamentals of<br>Biostatistics</div>
+    <div class="sidebar-sub">Bernard Rosner · 7th Edition</div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="chapter-group">
+      <button class="chapter-btn active" onclick="loadChapter(0)" id="ch-btn-0">
+        <span class="ch-num">01</span>
+        <span>General Overview</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(1)" id="ch-btn-1">
+        <span class="ch-num">02</span>
+        <span>Descriptive Statistics</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(2)" id="ch-btn-2">
+        <span class="ch-num">03</span>
+        <span>Probability</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(3)" id="ch-btn-3">
+        <span class="ch-num">04</span>
+        <span>Discrete Distributions</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(4)" id="ch-btn-4">
+        <span class="ch-num">05</span>
+        <span>Continuous Distributions</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(5)" id="ch-btn-5">
+        <span class="ch-num">06</span>
+        <span>Estimation</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(6)" id="ch-btn-6">
+        <span class="ch-num">07</span>
+        <span>One-Sample Inference</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(7)" id="ch-btn-7">
+        <span class="ch-num">08</span>
+        <span>Two-Sample Inference</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(8)" id="ch-btn-8">
+        <span class="ch-num">09</span>
+        <span>Nonparametric Methods</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(9)" id="ch-btn-9">
+        <span class="ch-num">10</span>
+        <span>Categorical Data</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(10)" id="ch-btn-10">
+        <span class="ch-num">11</span>
+        <span>Regression & Correlation</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(11)" id="ch-btn-11">
+        <span class="ch-num">12</span>
+        <span>Multisample Inference / ANOVA</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(12)" id="ch-btn-12">
+        <span class="ch-num">13</span>
+        <span>Epidemiologic Studies</span>
+      </button>
+      <button class="chapter-btn" onclick="loadChapter(13)" id="ch-btn-13">
+        <span class="ch-num">14</span>
+        <span>Person-Time Data & Survival</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="main-header">
+    <button class="mob-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menu</button>
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('learn')">📖 Learn</button>
+      <button class="tab-btn" onclick="switchTab('interactive')">🧮 Explore</button>
+      <button class="tab-btn" onclick="switchTab('quiz')">🧪 Quiz</button>
+      <button class="tab-btn" onclick="switchTab('ai')">🤖 Ask AI</button>
+    </div>
+  </div>
+
+  <div class="content-area" id="content-area">
+    <!-- Dynamically filled -->
+  </div>
+</div>
+
+<script>
+const CHAPTERS = [
+  {
+    title: "General Overview",
+    subtitle: "The role of biostatistics in medical research",
+    color: "--accent",
+    tags: ["study design","data collection","inference"],
+    description: "Biostatistics is the branch of applied statistics that applies statistical methods to medical and biological problems. This chapter traces the lifecycle of a real research study — from planning and data collection to analysis and reporting.",
+    sections: [
+      {
+        heading: "What is Biostatistics?",
+        body: `<p>Statistics is the science whereby inferences are made about specific random phenomena on the basis of relatively limited sample material. Biostatistics applies statistical methods to medical and biological problems.</p>
+<p>The field has two main areas: <span class="key-term">mathematical statistics</span> (developing new inference methods) and <span class="key-term">applied statistics</span> (applying those methods to real problems). Biostatistics sits at the intersection, sometimes requiring new methods for novel biological questions.</p>`,
+      },
+      {
+        heading: "The Research Process",
+        body: `<p>A typical medical study involves: (1) Planning — defining the question, sample size, and measurement methods; (2) Data collection — recruiting subjects and recording observations; (3) Data editing — checking for errors and missing data; (4) Descriptive analysis — summarizing the data numerically and graphically; (5) Inferential analysis — testing whether observed patterns are real or due to chance.</p>
+<p>Key statistical decisions made at the planning stage include the <span class="key-term">randomization order</span> of measurements (to avoid order effects) and the required <span class="key-term">sample size</span> (calculated from expected effect size and desired power).</p>`,
+      },
+      {
+        heading: "Case Study: Blood Pressure Machines",
+        body: `<p>Rosner's landmark study compared automated blood-pressure machines (found in banks and hotels) to standard manual measurements. At four locations, trained observers measured 84–98 people each, randomizing whether the machine or human measured first.</p>`,
+        example: {
+          label: "Key Findings",
+          text: "Mean systolic blood pressure differences between machine and human at four sites: Location A: 0.5 mmHg · Location B: 0.5 mmHg · Location C: 14.0 mmHg · Location D: 6.9 mmHg. The apparent differences at C and D needed statistical testing to determine if they were 'real' or due to chance."
+        }
+      },
+      {
+        heading: "Types of Statistical Analysis",
+        body: `<p><span class="key-term">Descriptive statistics</span> summarize the data: means and standard deviations for continuous variables (like blood pressure), percentages for discrete variables (like sex). <span class="key-term">Inferential statistics</span> help decide whether apparent patterns hold beyond the specific sample studied.</p>
+<p>Missing data is a very common problem in biostatistics and should be anticipated at the planning stage when deciding on sample size.</p>`
+      }
+    ],
+    concepts: [
+      { title: "Biostatistics", icon: "🧬", desc: "Applied statistics for medicine and biology, from study design to publication." },
+      { title: "Descriptive Statistics", icon: "📊", desc: "Numeric and graphic summaries: means, standard deviations, frequency distributions." },
+      { title: "Inferential Statistics", icon: "🔍", desc: "Making judgments about whether observed patterns are real or due to chance." },
+      { title: "Randomization", icon: "🎲", desc: "Assigning measurement order randomly to prevent systematic bias." },
+      { title: "Sample Size", icon: "🎯", desc: "Calculating how many subjects are needed to detect a given effect reliably." },
+      { title: "Missing Data", icon: "❓", desc: "A ubiquitous challenge; must be anticipated at the design stage." }
+    ],
+    quiz: [
+      {
+        q: "What is the primary purpose of randomizing the order of measurements in the blood pressure study?",
+        opts: ["To reduce the sample size needed","To prevent the order effect from confounding the method comparison","To make data entry easier","To satisfy ethical requirements"],
+        ans: 1,
+        exp: "If one method always went first, any 'relaxation effect' (people being tense at first) would be confused with a method difference. Randomizing the order separates these two effects."
+      },
+      {
+        q: "Which type of descriptive measure is appropriate for sex (male/female)?",
+        opts: ["Mean and standard deviation","Percentiles and quartiles","Percentages of people in each category","Geometric mean"],
+        ans: 2,
+        exp: "Sex is a discrete (categorical) variable with only two values. Percentages of people in each category are the appropriate descriptive measure. Mean and SD would be meaningless here."
+      },
+      {
+        q: "What does inferential statistics help determine?",
+        opts: ["How to collect data","Whether observed differences are real or due to chance","How to display data graphically","How to store data on computers"],
+        ans: 1,
+        exp: "Inferential statistics provides criteria for judging whether observed trends are 'significant' — i.e., unlikely to be due to chance alone — or whether they could have arisen from random variation in a sample."
+      }
+    ],
+    interactive: "none"
+  },
+  {
+    title: "Descriptive Statistics",
+    subtitle: "Summarizing and displaying data",
+    color: "--teal",
+    tags: ["mean","median","variance","standard deviation","plots"],
+    description: "Descriptive statistics provide numeric and graphic tools for summarizing medical data. You'll learn measures of location (mean, median, geometric mean) and spread (variance, standard deviation, range, IQR).",
+    sections: [
+      {
+        heading: "Measures of Location",
+        body: `<p>The <span class="key-term">arithmetic mean</span> (x̄) is the sum of all values divided by n. It's the most common measure of location but is sensitive to outliers.</p>
+<p>The <span class="key-term">median</span> is the middle value when data are sorted. It's resistant to outliers and preferred for skewed distributions.</p>
+<p>The <span class="key-term">geometric mean</span> is the nth root of the product of n values — useful for positively skewed data like bacterial counts or antibody titers. It equals the antilog of the mean of the log-transformed values.</p>`,
+      },
+      {
+        heading: "Measures of Spread",
+        body: `<p>The <span class="key-term">variance</span> (s²) measures average squared deviation from the mean. The <span class="key-term">standard deviation</span> (s) is its square root — in the same units as the data.</p>
+<p>The <span class="key-term">range</span> is simply max − min. It's simple but sensitive to outliers. The <span class="key-term">interquartile range (IQR)</span> = Q3 − Q1 covers the middle 50% and is more robust.</p>
+<p>The <span class="key-term">coefficient of variation (CV)</span> = 100 × s/x̄ expresses spread as a percentage of the mean, enabling comparison across variables with different units.</p>`,
+      },
+      {
+        heading: "Graphic Methods",
+        body: `<p><span class="key-term">Histograms</span> show frequency distributions for continuous data. <span class="key-term">Stem-and-leaf plots</span> preserve individual values while showing distribution shape. <span class="key-term">Box plots</span> display median, quartiles, and outliers compactly.</p>
+<p><span class="key-term">Scatter plots</span> show relationships between two continuous variables — essential for exploring potential associations (like tobacco use and bone density).</p>`
+      }
+    ],
+    concepts: [
+      { title: "Arithmetic Mean", icon: "➕", desc: "Sum of values ÷ n. Sensitive to extreme values." },
+      { title: "Median", icon: "⚖️", desc: "Middle value. Robust to outliers; preferred for skewed data." },
+      { title: "Geometric Mean", icon: "✖️", desc: "nth root of the product. Best for log-normally distributed data." },
+      { title: "Variance & SD", icon: "📐", desc: "Average squared deviation from the mean; SD is in the original units." },
+      { title: "IQR", icon: "📦", desc: "Q3 − Q1; covers the middle 50% of the data." },
+      { title: "CV", icon: "💯", desc: "SD / Mean × 100%; enables comparison across different scales." }
+    ],
+    formulas: [
+      { label: "Arithmetic Mean", f: "x̄ = (Σxᵢ) / n" },
+      { label: "Sample Variance", f: "s² = Σ(xᵢ − x̄)² / (n−1)" },
+      { label: "Standard Deviation", f: "s = √[Σ(xᵢ − x̄)² / (n−1)]" },
+      { label: "Geometric Mean", f: "GM = (x₁ · x₂ · ... · xₙ)^(1/n) = antilog(mean of log xᵢ)" },
+      { label: "Coefficient of Variation", f: "CV = 100 × s / x̄" }
+    ],
+    quiz: [
+      {
+        q: "A dataset has values: 2, 4, 4, 4, 5, 5, 7, 9. What is the arithmetic mean?",
+        opts: ["4", "4.5", "5", "5.5"],
+        ans: 2,
+        exp: "Sum = 2+4+4+4+5+5+7+9 = 40. Mean = 40/8 = 5.0."
+      },
+      {
+        q: "When would the geometric mean be preferred over the arithmetic mean?",
+        opts: ["When data are symmetric","When data are positively skewed (e.g., antibody titers)","When data are categorical","When there are no outliers"],
+        ans: 1,
+        exp: "The geometric mean is appropriate for positively skewed data or data that span several orders of magnitude, such as bacterial colony counts, antibody concentrations, or income distributions."
+      },
+      {
+        q: "What does a high Coefficient of Variation (CV) indicate?",
+        opts: ["High absolute variability","High relative variability compared to the mean","Low variability","The mean is close to zero"],
+        ans: 1,
+        exp: "CV = 100 × SD/Mean. A high CV means the standard deviation is large relative to the mean, indicating high relative variability. It's useful for comparing variability across variables with different units."
+      }
+    ],
+    interactive: "descriptive"
+  },
+  {
+    title: "Probability",
+    subtitle: "Foundations of statistical inference",
+    color: "--blue",
+    tags: ["probability","conditional probability","Bayes' theorem","screening tests"],
+    description: "Probability is the foundation of all statistical inference. Learn the multiplication and addition laws, conditional probability, Bayes' rule, and how these apply to medical screening tests.",
+    sections: [
+      {
+        heading: "Definition of Probability",
+        body: `<p>The probability of an event A, written P(A), is the long-run relative frequency of A occurring — the proportion of times A would occur if the experiment were repeated infinitely many times.</p>
+<p>P(A) always lies between 0 and 1. P(A) = 0 means the event is impossible; P(A) = 1 means it's certain.</p>`
+      },
+      {
+        heading: "The Multiplication & Addition Laws",
+        body: `<p>For <span class="key-term">independent</span> events A and B: P(A and B) = P(A) × P(B)</p>
+<p>For <span class="key-term">mutually exclusive</span> events: P(A or B) = P(A) + P(B)</p>
+<p>In general: P(A or B) = P(A) + P(B) − P(A and B)</p>`
+      },
+      {
+        heading: "Conditional Probability & Bayes' Rule",
+        body: `<p><span class="key-term">Conditional probability</span> P(A|B) = P(A and B) / P(B) — the probability of A given that B has occurred.</p>
+<p><span class="key-term">Bayes' rule</span> allows us to reverse the conditioning: P(B|A) = P(A|B)·P(B) / P(A). In screening tests, this means we can compute the probability of having a disease given a positive test result.</p>`
+      },
+      {
+        heading: "Screening Tests: Sensitivity & Specificity",
+        body: `<p><span class="key-term">Sensitivity</span> = P(test positive | disease present) — the probability the test correctly detects diseased individuals.</p>
+<p><span class="key-term">Specificity</span> = P(test negative | disease absent) — the probability the test correctly identifies disease-free individuals.</p>
+<p><span class="key-term">Positive predictive value (PPV)</span> = P(disease | test positive) — depends critically on the <span class="key-term">prevalence</span> of the disease. A rare disease will have low PPV even with a sensitive test.</p>`,
+        example: { label: "Example", text: "HIV test with 99% sensitivity, 99% specificity. If disease prevalence = 0.1%, PPV = only ~9%! Most positives are false positives because the disease is so rare. This is why population-wide screening for rare diseases is challenging." }
+      }
+    ],
+    concepts: [
+      { title: "Probability", icon: "🎰", desc: "Long-run relative frequency of an event; ranges from 0 to 1." },
+      { title: "Conditional Probability", icon: "🔗", desc: "P(A|B): probability of A given B has occurred." },
+      { title: "Bayes' Rule", icon: "🔄", desc: "Reverses conditioning: from P(positive|disease) to P(disease|positive)." },
+      { title: "Sensitivity", icon: "✅", desc: "P(test+ | disease+): how well the test detects truly diseased cases." },
+      { title: "Specificity", icon: "❌", desc: "P(test− | disease−): how well the test clears truly healthy cases." },
+      { title: "PPV / NPV", icon: "🎯", desc: "Positive/negative predictive value — depend on disease prevalence." }
+    ],
+    formulas: [
+      { label: "Bayes' Rule", f: "P(D|+) = P(+|D)·P(D) / [P(+|D)·P(D) + P(+|D̄)·P(D̄)]" },
+      { label: "Sensitivity", f: "Se = P(test+ | Disease+) = TP / (TP + FN)" },
+      { label: "Specificity", f: "Sp = P(test− | Disease−) = TN / (TN + FP)" },
+      { label: "PPV", f: "PPV = Se·prev / [Se·prev + (1−Sp)·(1−prev)]" }
+    ],
+    quiz: [
+      {
+        q: "A disease affects 1% of the population. A test has 95% sensitivity and 95% specificity. What is the approximate PPV?",
+        opts: ["95%","16%","50%","99%"],
+        ans: 1,
+        exp: "PPV = (0.95×0.01) / (0.95×0.01 + 0.05×0.99) = 0.0095 / (0.0095 + 0.0495) ≈ 0.161 = 16%. Despite high sensitivity and specificity, the low prevalence means most positives are false positives."
+      },
+      {
+        q: "If events A and B are mutually exclusive, what is P(A or B)?",
+        opts: ["P(A) × P(B)","P(A) + P(B) − P(A and B)","P(A) + P(B)","P(A|B)"],
+        ans: 2,
+        exp: "For mutually exclusive events, P(A and B) = 0, so the general addition law P(A or B) = P(A) + P(B) − P(A and B) simplifies to P(A) + P(B)."
+      }
+    ],
+    interactive: "bayes"
+  },
+  {
+    title: "Discrete Probability Distributions",
+    subtitle: "Binomial and Poisson distributions",
+    color: "--amber",
+    tags: ["binomial","Poisson","expected value","variance","PMF","CDF"],
+    description: "Discrete random variables take countable values. The Binomial distribution models the number of successes in n independent trials; the Poisson models rare events in a fixed time or space.",
+    sections: [
+      {
+        heading: "Random Variables & Distributions",
+        body: `<p>A <span class="key-term">random variable</span> is a numerical outcome of a random experiment. A <span class="key-term">discrete</span> random variable can take only countable values (0, 1, 2, ...).</p>
+<p>The <span class="key-term">probability mass function (PMF)</span> gives P(X = k) for each possible value k. The <span class="key-term">cumulative distribution function (CDF)</span> gives P(X ≤ k).</p>
+<p><span class="key-term">Expected value</span> E(X) = Σ k·P(X=k) — the long-run average. <span class="key-term">Variance</span> Var(X) = E[(X−μ)²] = E(X²) − [E(X)]².</p>`
+      },
+      {
+        heading: "The Binomial Distribution",
+        body: `<p>If n independent trials each have probability p of success, X = number of successes follows a <span class="key-term">Binomial(n, p)</span> distribution.</p>
+<p>Mean = np; Variance = np(1−p); P(X=k) = C(n,k) × pᵏ × (1−p)^(n−k)</p>`,
+        example: { label: "Medical Example", text: "If 30% of patients respond to a treatment (p=0.3) and we treat n=10 patients, X ~ Binomial(10, 0.3). E(X) = 3 patients respond on average; Var(X) = 2.1; SD ≈ 1.45." }
+      },
+      {
+        heading: "The Poisson Distribution",
+        body: `<p>Used for rare events in continuous time or space. If events occur at rate μ per unit time, X = number of events ~ <span class="key-term">Poisson(μ)</span>.</p>
+<p>P(X=k) = e^(−μ) × μᵏ / k!  Mean = μ; Variance = μ (they're equal!)</p>
+<p>The Poisson approximates the Binomial when n is large and p is small (use μ = np).</p>`,
+        example: { label: "Medical Example", text: "If a hospital sees on average 3 emergency cardiac events per night (μ=3), P(exactly 5 tonight) = e^(-3) × 3⁵ / 5! ≈ 0.101 = 10.1%." }
+      }
+    ],
+    concepts: [
+      { title: "Random Variable", icon: "🎯", desc: "Numerical outcome of a random experiment; discrete = countable values." },
+      { title: "PMF / CDF", icon: "📈", desc: "PMF gives P(X=k); CDF gives P(X≤k) — the cumulative probability." },
+      { title: "Binomial Distribution", icon: "🪙", desc: "Number of successes in n independent trials with success probability p." },
+      { title: "Poisson Distribution", icon: "⚡", desc: "Count of rare events in a fixed interval. Mean = Variance = μ." },
+      { title: "Expected Value", icon: "⚖️", desc: "Long-run average: E(X) = Σ k·P(X=k)." },
+      { title: "Permutations & Combinations", icon: "🔢", desc: "C(n,k) = n! / [k!(n−k)!] — the number of ways to choose k from n." }
+    ],
+    formulas: [
+      { label: "Binomial PMF", f: "P(X=k) = C(n,k) · pᵏ · (1−p)^(n−k)" },
+      { label: "Binomial Mean & Variance", f: "E(X) = np,  Var(X) = np(1−p)" },
+      { label: "Poisson PMF", f: "P(X=k) = e^(−μ) · μᵏ / k!" },
+      { label: "Poisson Mean & Variance", f: "E(X) = Var(X) = μ" }
+    ],
+    quiz: [
+      {
+        q: "A Binomial(n=20, p=0.25) distribution has which mean and variance?",
+        opts: ["Mean=5, Var=5","Mean=5, Var=3.75","Mean=4, Var=3","Mean=5, Var=2.5"],
+        ans: 1,
+        exp: "Mean = np = 20×0.25 = 5. Variance = np(1−p) = 20×0.25×0.75 = 3.75."
+      },
+      {
+        q: "The Poisson distribution is most appropriate for which scenario?",
+        opts: ["Number of heads in 100 coin flips","Number of rare cancer cases in a county per year","Blood pressure measurements","Whether a patient survives surgery"],
+        ans: 1,
+        exp: "The Poisson distribution models rare events (small p, large n). Rare cancer cases in a large population per year are a classic Poisson application."
+      }
+    ],
+    interactive: "binomial"
+  },
+  {
+    title: "Continuous Probability Distributions",
+    subtitle: "The Normal distribution and its applications",
+    color: "--accent",
+    tags: ["normal distribution","z-scores","standardization","CLT"],
+    description: "Continuous random variables can take any value in a range. The Normal distribution is the most important in statistics — it describes many biological measurements and underlies most inference methods.",
+    sections: [
+      {
+        heading: "The Normal Distribution",
+        body: `<p>A random variable X follows a <span class="key-term">Normal(μ, σ²)</span> distribution if its probability density is the famous bell-shaped curve. It's symmetric around the mean μ and spread is controlled by σ.</p>
+<p>Key properties: (1) symmetric and bell-shaped; (2) defined by just two parameters — μ and σ; (3) 68% of values within 1 SD of mean, 95% within 2 SD, 99.7% within 3 SD.</p>`
+      },
+      {
+        heading: "Standardization (z-scores)",
+        body: `<p>Any Normal(μ, σ²) variable can be converted to the <span class="key-term">Standard Normal N(0,1)</span> using: z = (X − μ) / σ</p>
+<p>This allows using a single table (the z-table) to find probabilities for any Normal distribution. A z-score tells how many standard deviations an observation is from the mean.</p>`,
+        example: { label: "Example", text: "If adult male heights ~ N(70 in, 9 in²), what fraction are taller than 74 in? z = (74−70)/3 = 1.33. From the z-table, P(Z > 1.33) ≈ 9.2%." }
+      },
+      {
+        heading: "Normal Approximation to Binomial",
+        body: `<p>When n is large and p not too extreme (np ≥ 5 and n(1−p) ≥ 5), X ~ Binomial(n,p) ≈ Normal(np, np(1−p)).</p>
+<p>A <span class="key-term">continuity correction</span> (±0.5) improves the approximation: P(X ≤ k) ≈ P(Z ≤ (k + 0.5 − np) / √(np(1−p)))</p>`
+      }
+    ],
+    concepts: [
+      { title: "Normal Distribution", icon: "🔔", desc: "Bell-shaped, symmetric. Defined by mean μ and variance σ². The most important continuous distribution in statistics." },
+      { title: "Empirical Rule", icon: "📏", desc: "68-95-99.7% of values fall within 1, 2, 3 SD of the mean respectively." },
+      { title: "z-scores", icon: "📐", desc: "z = (X−μ)/σ. Converts any Normal to the standard Normal N(0,1)." },
+      { title: "Standard Normal Table", icon: "📋", desc: "Look up Φ(z) = P(Z≤z) for any z-score." },
+      { title: "Linear Combinations", icon: "∑", desc: "Sum of independent Normals is Normal. Mean and variance add linearly." },
+      { title: "Central Limit Theorem", icon: "🎯", desc: "Sample means are approximately Normal for large n, regardless of the original distribution." }
+    ],
+    formulas: [
+      { label: "Normal PDF", f: "f(x) = (1/σ√2π) · exp[−(x−μ)²/2σ²]" },
+      { label: "z-score Standardization", f: "z = (X − μ) / σ" },
+      { label: "Normal Approx to Binomial", f: "X ~ Bin(n,p) ≈ N(np, np(1−p))  when np≥5, n(1−p)≥5" }
+    ],
+    quiz: [
+      {
+        q: "If serum cholesterol ~ N(200, 400), what is the z-score for a value of 240?",
+        opts: ["1.0","2.0","0.5","4.0"],
+        ans: 1,
+        exp: "σ = √400 = 20. z = (240−200)/20 = 40/20 = 2.0. So 240 mg/dL is 2 standard deviations above the mean."
+      },
+      {
+        q: "By the empirical rule, approximately what percentage of values lie within 2 standard deviations of the mean for a Normal distribution?",
+        opts: ["68%","95%","99.7%","50%"],
+        ans: 1,
+        exp: "The 68-95-99.7 rule: ~68% within 1 SD, ~95% within 2 SD, ~99.7% within 3 SD."
+      }
+    ],
+    interactive: "normal"
+  },
+  {
+    title: "Estimation",
+    subtitle: "Confidence intervals and sampling distributions",
+    color: "--teal",
+    tags: ["confidence intervals","t-distribution","sampling","estimation"],
+    description: "Estimation involves using sample data to make inferences about population parameters. Confidence intervals provide a range of plausible values for the true parameter.",
+    sections: [
+      {
+        heading: "Population vs. Sample",
+        body: `<p>A <span class="key-term">population</span> is the complete set of subjects of interest. A <span class="key-term">sample</span> is a subset we actually observe. Statistical inference uses sample statistics to draw conclusions about population parameters.</p>
+<p>Key parameter-statistic pairs: Population mean μ ↔ Sample mean x̄; Population proportion p ↔ Sample proportion p̂; Population variance σ² ↔ Sample variance s².</p>`
+      },
+      {
+        heading: "Confidence Intervals for the Mean",
+        body: `<p>A <span class="key-term">95% confidence interval</span> for μ is: x̄ ± t*(s/√n), where t* is the critical value from the t-distribution with n−1 degrees of freedom.</p>
+<p>Interpretation: If we repeated this procedure many times, 95% of the resulting intervals would contain the true μ. This does NOT mean there is a 95% probability that μ is in this specific interval.</p>`,
+        example: { label: "Example", text: "n=25 patients have mean systolic BP x̄=130 mmHg, s=15 mmHg. The 95% CI is 130 ± 2.064×(15/√25) = 130 ± 6.2 = (123.8, 136.2) mmHg." }
+      },
+      {
+        heading: "The t-Distribution",
+        body: `<p>When σ is unknown and estimated by s, the statistic (x̄ − μ)/(s/√n) follows a <span class="key-term">t-distribution</span> with n−1 degrees of freedom. The t-distribution is symmetric, bell-shaped, but heavier-tailed than Normal.</p>
+<p>As n → ∞, the t-distribution approaches the standard Normal. For n ≥ 30, the Normal approximation is usually adequate.</p>`
+      }
+    ],
+    concepts: [
+      { title: "Point Estimate", icon: "📍", desc: "A single value estimating a parameter (e.g., x̄ estimates μ)." },
+      { title: "Confidence Interval", icon: "↔️", desc: "A range of plausible values for the parameter with a stated confidence level." },
+      { title: "t-Distribution", icon: "📊", desc: "Used when σ is unknown. Heavier tails than Normal; defined by degrees of freedom." },
+      { title: "Standard Error", icon: "📉", desc: "SE = s/√n. Measures the precision of the sample mean as an estimator of μ." },
+      { title: "Margin of Error", icon: "±", desc: "Half the CI width: t* × SE. Represents uncertainty around the estimate." },
+      { title: "Degrees of Freedom", icon: "🔓", desc: "n−1 for a one-sample t-interval. Determines the shape of the t-distribution." }
+    ],
+    formulas: [
+      { label: "95% CI for Mean (σ unknown)", f: "x̄ ± t(n−1, 0.975) · s/√n" },
+      { label: "Standard Error of Mean", f: "SE = s / √n" },
+      { label: "95% CI for Proportion", f: "p̂ ± 1.96 · √[p̂(1−p̂)/n]" }
+    ],
+    quiz: [
+      {
+        q: "A 95% CI for mean blood pressure is (125, 145) mmHg. What is the correct interpretation?",
+        opts: [
+          "There is a 95% probability that μ is between 125 and 145",
+          "95% of individual patients have BP between 125 and 145",
+          "If we repeated this sampling many times, 95% of such intervals would contain the true μ",
+          "The sample mean is 135 with 95% certainty"
+        ],
+        ans: 2,
+        exp: "A CI is a procedure, not a probability statement about a fixed parameter. The correct interpretation is frequentist: 95% of intervals constructed this way would contain the true μ."
+      },
+      {
+        q: "As sample size n increases, what happens to the width of a 95% CI?",
+        opts: ["Increases","Decreases","Stays the same","Becomes exactly 95%"],
+        ans: 1,
+        exp: "The margin of error = t* × s/√n. As n increases, √n increases, so the margin of error and CI width decrease. Larger samples provide more precise estimates."
+      }
+    ],
+    interactive: "ci"
+  },
+  {
+    title: "One-Sample Hypothesis Testing",
+    subtitle: "Testing claims about a single population",
+    color: "--coral",
+    tags: ["null hypothesis","p-value","type I error","type II error","power"],
+    description: "Hypothesis testing provides a formal framework for deciding whether sample data provide enough evidence to reject a claim about a population parameter.",
+    sections: [
+      {
+        heading: "The Framework",
+        body: `<p>We start with a <span class="key-term">null hypothesis H₀</span> (the default claim, usually no effect) and an <span class="key-term">alternative hypothesis H₁</span> (what we're trying to show).</p>
+<p>We collect data, compute a test statistic, and calculate the <span class="key-term">p-value</span> — the probability of observing data at least as extreme as ours if H₀ were true. Small p-values provide evidence against H₀.</p>`
+      },
+      {
+        heading: "The One-Sample t-Test",
+        body: `<p>To test H₀: μ = μ₀ with unknown σ, compute: t = (x̄ − μ₀) / (s/√n). Compare to the t-distribution with n−1 degrees of freedom.</p>
+<p>Reject H₀ if |t| > t(n−1, α/2) for a two-sided test at significance level α.</p>`,
+        example: { label: "Example", text: "Is mean diastolic BP different from 90 mmHg? n=25, x̄=94, s=10. t = (94−90)/(10/√25) = 4/2 = 2.0. With df=24, critical value at α=0.05 is ±2.064. Since 2.0 < 2.064, we just barely fail to reject H₀ (p≈0.057)." }
+      },
+      {
+        heading: "Type I & Type II Errors",
+        body: `<p><span class="key-term">Type I error</span> (α): rejecting H₀ when it's actually true (false positive). We control this by choosing the significance level (usually α = 0.05).</p>
+<p><span class="key-term">Type II error</span> (β): failing to reject H₀ when it's false (false negative). <span class="key-term">Power</span> = 1 − β = probability of correctly rejecting a false H₀.</p>
+<p>Increasing sample size reduces both types of error. There's always a tradeoff between α and β for fixed n.</p>`
+      }
+    ],
+    concepts: [
+      { title: "H₀ & H₁", icon: "⚖️", desc: "Null and alternative hypotheses. H₀ is the default; H₁ is what we want to show." },
+      { title: "p-value", icon: "📊", desc: "P(data at least this extreme | H₀ true). Small p → evidence against H₀." },
+      { title: "Significance Level α", icon: "🎯", desc: "The threshold for rejecting H₀; commonly 0.05. Controls Type I error rate." },
+      { title: "Type I Error", icon: "❌", desc: "Rejecting H₀ when it's true. Rate = α." },
+      { title: "Type II Error", icon: "🔍", desc: "Failing to reject H₀ when it's false. Rate = β." },
+      { title: "Power (1−β)", icon: "⚡", desc: "Probability of correctly detecting a real effect." }
+    ],
+    formulas: [
+      { label: "One-Sample t-Statistic", f: "t = (x̄ − μ₀) / (s/√n)" },
+      { label: "One-Sample z-Statistic (σ known)", f: "z = (x̄ − μ₀) / (σ/√n)" },
+      { label: "One-Sample χ² for Variance", f: "χ² = (n−1)s² / σ₀²" }
+    ],
+    quiz: [
+      {
+        q: "A p-value of 0.03 at α=0.05 means:",
+        opts: [
+          "There is a 3% probability the null hypothesis is true",
+          "We reject H₀ — data are inconsistent with H₀",
+          "The alternative hypothesis has 97% probability",
+          "The result is not statistically significant"
+        ],
+        ans: 1,
+        exp: "p=0.03 < α=0.05, so we reject H₀. The p-value is NOT the probability H₀ is true — it's P(data this extreme | H₀ true). Since p < α, the data are sufficiently inconsistent with H₀."
+      },
+      {
+        q: "Which action increases the power of a hypothesis test?",
+        opts: ["Decreasing sample size","Increasing α from 0.01 to 0.05","Using a one-tailed instead of two-tailed test when justified","All of the above"],
+        ans: 3,
+        exp: "Power increases with: (1) larger sample size, (2) larger α (less stringent threshold), (3) one-tailed test when the direction of effect is known a priori, (4) larger true effect size."
+      }
+    ],
+    interactive: "none"
+  },
+  {
+    title: "Two-Sample Hypothesis Testing",
+    subtitle: "Comparing means from two groups",
+    color: "--green",
+    tags: ["paired t-test","two-sample t","F-test","equal variances"],
+    description: "Comparing two groups is one of the most common tasks in medical research — comparing a treatment to a control, or two populations. Learn the paired and independent-samples t-tests.",
+    sections: [
+      {
+        heading: "Paired vs. Independent Samples",
+        body: `<p><span class="key-term">Paired data</span> arise when each subject provides two measurements (before/after, left/right, matched pairs). Pairing removes between-subject variability and often increases power.</p>
+<p><span class="key-term">Independent samples</span> come from two unrelated groups (e.g., treated vs. control). The appropriate test depends on whether population variances are equal.</p>`
+      },
+      {
+        heading: "The Paired t-Test",
+        body: `<p>Compute differences dᵢ = x₁ᵢ − x₂ᵢ for each pair. Test H₀: μd = 0 using: t = d̄ / (sd/√n), with df = n−1.</p>`,
+        example: { label: "Example: Lead Exposure Study", text: "Children with lead exposure vs matched controls. Compute the difference in IQ scores for each matched pair, then test if the mean difference is significantly different from zero." }
+      },
+      {
+        heading: "Two-Sample t-Test",
+        body: `<p>For independent groups with <span class="key-term">equal variances</span>: pool the variances into sp², then t = (x̄₁ − x̄₂) / (sp√(1/n₁ + 1/n₂)), df = n₁+n₂−2.</p>
+<p>First test equality of variances with an <span class="key-term">F-test</span>: F = s₁²/s₂² ~ F(n₁−1, n₂−1) under H₀: σ₁² = σ₂². If variances are unequal, use Welch's t-test with adjusted degrees of freedom.</p>`
+      }
+    ],
+    concepts: [
+      { title: "Paired t-Test", icon: "👥", desc: "For matched pairs or repeated measures. Analyzes the differences." },
+      { title: "Two-Sample t-Test", icon: "⚖️", desc: "Compares means from two independent groups." },
+      { title: "Pooled Variance", icon: "🔗", desc: "Weighted average of s₁² and s₂² when equal variance is assumed." },
+      { title: "F-Test", icon: "📊", desc: "Tests equality of two variances. F = s₁²/s₂². Needed before choosing which t-test." },
+      { title: "Welch's t-Test", icon: "🔄", desc: "Two-sample t-test for unequal variances with adjusted degrees of freedom." },
+      { title: "Outliers", icon: "⚠️", desc: "Extreme values can distort t-tests. Use ESD test or nonparametric methods." }
+    ],
+    formulas: [
+      { label: "Paired t-Statistic", f: "t = d̄ / (sd/√n),  df = n−1" },
+      { label: "Pooled Variance", f: "sp² = [(n₁−1)s₁² + (n₂−1)s₂²] / (n₁+n₂−2)" },
+      { label: "Two-Sample t (equal var)", f: "t = (x̄₁−x̄₂) / (sp·√(1/n₁+1/n₂)),  df=n₁+n₂−2" },
+      { label: "F-Test for Equal Variances", f: "F = s₁²/s₂²  ~  F(n₁−1, n₂−1)  under H₀" }
+    ],
+    quiz: [
+      {
+        q: "In a study comparing blood pressure before and after treatment in the same patients, which test is most appropriate?",
+        opts: ["Two-sample t-test","Paired t-test","F-test","Chi-square test"],
+        ans: 1,
+        exp: "Since each patient provides two measurements (before and after), the data are paired. The paired t-test analyzes the within-subject differences and is more powerful than the two-sample t-test here."
+      },
+      {
+        q: "When must you use Welch's t-test instead of the standard two-sample t-test?",
+        opts: ["When n₁ ≠ n₂","When the F-test suggests σ₁² ≠ σ₂²","When data are non-normal","When n > 30"],
+        ans: 1,
+        exp: "Welch's t-test is appropriate when the population variances are unequal (heteroscedasticity). The F-test for equality of variances is used to determine which t-test to apply."
+      }
+    ],
+    interactive: "none"
+  },
+  {
+    title: "Nonparametric Methods",
+    subtitle: "Distribution-free alternatives to t-tests",
+    color: "--blue",
+    tags: ["sign test","Wilcoxon","rank tests","distribution-free"],
+    description: "Nonparametric methods make fewer assumptions about the distribution of data. They use ranks rather than raw values, making them robust to outliers and non-normality.",
+    sections: [
+      {
+        heading: "When to Use Nonparametric Methods",
+        body: `<p>Use nonparametric methods when: (1) data are highly skewed; (2) sample sizes are too small to verify normality; (3) data are ordinal (ranks, Likert scales); (4) outliers are present and can't be excluded.</p>
+<p>The cost: nonparametric tests are slightly less <span class="key-term">efficient</span> (less statistical power) than parametric tests when normality actually holds.</p>`
+      },
+      {
+        heading: "Sign Test",
+        body: `<p>The simplest nonparametric test. For paired data, count the number of pairs where treatment > control. Under H₀, each pair has 50/50 chance of being positive. Test whether the count of positives is significantly different from n/2 using the Binomial distribution.</p>`
+      },
+      {
+        heading: "Wilcoxon Signed-Rank Test",
+        body: `<p>More powerful than the sign test for paired data. Rank the absolute differences |dᵢ|, then sum the ranks of positive and negative differences separately. The test statistic T+ (or T−) is compared to critical values.</p>
+<p>The <span class="key-term">Wilcoxon rank-sum test</span> (Mann-Whitney U) is the nonparametric analog of the two-sample t-test for independent groups.</p>`
+      }
+    ],
+    concepts: [
+      { title: "Sign Test", icon: "➕", desc: "Simplest nonparametric test. Uses only the direction of differences, not magnitude." },
+      { title: "Wilcoxon Signed-Rank", icon: "📊", desc: "For paired data. Uses ranks of absolute differences — more powerful than sign test." },
+      { title: "Wilcoxon Rank-Sum", icon: "⚖️", desc: "For independent samples. Nonparametric analog of two-sample t-test." },
+      { title: "Efficiency", icon: "🎯", desc: "Nonparametric tests have ~95% efficiency of t-tests when normality holds." },
+      { title: "Ties", icon: "🤝", desc: "Tied values are assigned average ranks. Many ties reduce power." },
+      { title: "Asymptotic Normality", icon: "🔔", desc: "For large n, rank-sum statistics approach Normality — z-score approximation is valid." }
+    ],
+    formulas: [],
+    quiz: [
+      {
+        q: "The Wilcoxon signed-rank test is preferred over the sign test because:",
+        opts: [
+          "It assumes normality",
+          "It uses the magnitude of differences, not just their direction",
+          "It requires larger samples",
+          "It works for categorical data"
+        ],
+        ans: 1,
+        exp: "The sign test throws away information about how large each difference is — only the direction matters. The Wilcoxon signed-rank test uses ranks of the absolute values, capturing more information and providing greater statistical power."
+      }
+    ],
+    interactive: "none"
+  },
+  {
+    title: "Hypothesis Testing: Categorical Data",
+    subtitle: "Chi-square tests and contingency tables",
+    color: "--amber",
+    tags: ["chi-square","contingency table","Fisher's exact test","McNemar","odds ratio"],
+    description: "Categorical data (counts, proportions) require different methods. Chi-square tests, Fisher's exact test, and McNemar's test are workhorses of medical research.",
+    sections: [
+      {
+        heading: "Two-Sample Binomial Test",
+        body: `<p>To compare two proportions p₁ and p₂, compute: z = (p̂₁ − p̂₂) / √[p̂(1−p̂)(1/n₁+1/n₂)], where p̂ is the pooled proportion. Alternatively, use the chi-square test: χ² = z².</p>
+<p>This is equivalent to a 2×2 contingency table analysis comparing outcomes across two groups.</p>`
+      },
+      {
+        heading: "Chi-Square Test for Contingency Tables",
+        body: `<p>For an r×c table, compute expected counts Eᵢⱼ = (row total × column total) / grand total. Then χ² = Σ (O−E)²/E ~ χ²(r−1)(c−1).</p>
+<p>Rule of thumb: Expected cell counts should be ≥5. If not, use <span class="key-term">Fisher's exact test</span>.</p>`,
+        example: { label: "Example", text: "2×2 table: Smokers vs Non-smokers × Lung Cancer vs No Cancer. Chi-square tests if smoking status and lung cancer are independent." }
+      },
+      {
+        heading: "McNemar's Test for Matched Data",
+        body: `<p>For matched-pair binary data (e.g., same patient tested with two diagnostic methods), only the discordant pairs matter. McNemar's statistic: χ² = (b−c)²/(b+c), where b and c are the counts of the two types of discordant pairs.</p>`
+      }
+    ],
+    concepts: [
+      { title: "2×2 Contingency Table", icon: "📋", desc: "Cross-tabulation of two binary variables. Foundation of categorical analysis." },
+      { title: "Chi-Square Test", icon: "χ²", desc: "Tests independence between categorical variables. Uses (O−E)²/E statistic." },
+      { title: "Fisher's Exact Test", icon: "🎯", desc: "Exact test for 2×2 tables with small expected counts (< 5)." },
+      { title: "McNemar's Test", icon: "👥", desc: "For matched binary data. Uses only discordant pairs." },
+      { title: "Odds Ratio", icon: "📊", desc: "OR = (ad)/(bc) in a 2×2 table. Key measure in case-control studies." },
+      { title: "Relative Risk", icon: "⚠️", desc: "RR = (a/n₁)/(c/n₂). Directly interpretable as ratio of risks." }
+    ],
+    formulas: [
+      { label: "Chi-Square Statistic", f: "χ² = Σᵢⱼ (Oᵢⱼ − Eᵢⱼ)² / Eᵢⱼ,  df = (r−1)(c−1)" },
+      { label: "Expected Count", f: "Eᵢⱼ = (row i total × col j total) / N" },
+      { label: "Odds Ratio (2×2)", f: "OR = (a·d) / (b·c)" },
+      { label: "McNemar's Test", f: "χ² = (b−c)² / (b+c),  df = 1" }
+    ],
+    quiz: [
+      {
+        q: "In a 2×2 table, Fisher's exact test should be used instead of chi-square when:",
+        opts: ["n > 100","Expected cell counts < 5","The two variables are continuous","Comparing three groups"],
+        ans: 1,
+        exp: "The chi-square approximation works poorly when expected cell counts are small (< 5). Fisher's exact test computes the exact probability of the observed table configuration and doesn't rely on large-sample approximations."
+      },
+      {
+        q: "The odds ratio (OR) in a case-control study equals (ad)/(bc). If OR=3, this means:",
+        opts: [
+          "Cases are 3 times more likely to be exposed than controls",
+          "Exposure increases disease risk by 300%",
+          "The study has 3 times more cases than controls",
+          "3% of the association is due to chance"
+        ],
+        ans: 0,
+        exp: "OR=3 means the odds of exposure among cases is 3 times the odds of exposure among controls. In case-control studies, the odds ratio approximates the relative risk when the disease is rare (rare disease assumption)."
+      }
+    ],
+    interactive: "none"
+  },
+  {
+    title: "Regression & Correlation",
+    subtitle: "Modeling relationships between variables",
+    color: "--accent",
+    tags: ["linear regression","correlation","least squares","R-squared","multiple regression"],
+    description: "Regression analysis models the relationship between a dependent variable and one or more predictors. Correlation measures the strength and direction of linear association.",
+    sections: [
+      {
+        heading: "Simple Linear Regression",
+        body: `<p>Model: Y = β₀ + β₁X + ε. We estimate β₀ (intercept) and β₁ (slope) by <span class="key-term">least squares</span> — minimizing Σ(Yᵢ − Ŷᵢ)².</p>
+<p>The slope β̂₁ = Σ(Xᵢ−X̄)(Yᵢ−Ȳ) / Σ(Xᵢ−X̄)². Interpretation: for each 1-unit increase in X, Y changes by β̂₁ units on average.</p>`
+      },
+      {
+        heading: "Assessing Goodness of Fit",
+        body: `<p><span class="key-term">R² (coefficient of determination)</span> = proportion of variance in Y explained by X. R² = SSR/SST. R² = 0 means X explains nothing; R² = 1 means perfect fit.</p>
+<p>The <span class="key-term">F-test</span> tests the overall significance of the regression. The <span class="key-term">t-test for β₁</span> tests whether the slope is significantly different from 0.</p>`,
+        example: { label: "Example: Lead & IQ", text: "Regressing IQ score on blood lead level: a significant negative slope β̂₁ means higher lead → lower IQ. R² = 0.20 means lead level explains 20% of variance in IQ." }
+      },
+      {
+        heading: "Correlation Coefficient",
+        body: `<p>The <span class="key-term">Pearson correlation coefficient r</span> measures the strength and direction of linear association: −1 ≤ r ≤ 1. r = β̂₁ × (sx/sy). r² = R².</p>
+<p>Test H₀: ρ = 0 using t = r√(n−2)/√(1−r²) ~ t(n−2).</p>
+<p>For non-normal data, use <span class="key-term">Spearman's rank correlation</span> — same formula but applied to ranks.</p>`
+      }
+    ],
+    concepts: [
+      { title: "Least Squares", icon: "📐", desc: "Estimates regression coefficients by minimizing sum of squared residuals." },
+      { title: "R²", icon: "📊", desc: "Proportion of variance in Y explained by X(s). 0 ≤ R² ≤ 1." },
+      { title: "Residuals", icon: "🔄", desc: "eᵢ = Yᵢ − Ŷᵢ. Should be approximately normal and independent." },
+      { title: "Pearson r", icon: "↔️", desc: "Measures linear association strength. −1 (perfect neg) to +1 (perfect pos)." },
+      { title: "Multiple Regression", icon: "🧮", desc: "Y = β₀ + β₁X₁ + β₂X₂ + ... Allows controlling for confounders." },
+      { title: "Spearman Rank Correlation", icon: "🔢", desc: "Nonparametric correlation. Same formula applied to ranks of X and Y." }
+    ],
+    formulas: [
+      { label: "Slope Estimate", f: "β̂₁ = Σ(Xᵢ−X̄)(Yᵢ−Ȳ) / Σ(Xᵢ−X̄)²" },
+      { label: "Intercept Estimate", f: "β̂₀ = Ȳ − β̂₁·X̄" },
+      { label: "Pearson Correlation", f: "r = Σ(Xᵢ−X̄)(Yᵢ−Ȳ) / [√Σ(Xᵢ−X̄)² · √Σ(Yᵢ−Ȳ)²]" },
+      { label: "R-Squared", f: "R² = SSR/SST = 1 − SSE/SST" }
+    ],
+    quiz: [
+      {
+        q: "If R² = 0.64 in a regression of weight on height, what does this mean?",
+        opts: [
+          "Height and weight are correlated 0.64",
+          "64% of the variance in weight is explained by height",
+          "The regression equation is 64% accurate",
+          "The p-value is 0.64"
+        ],
+        ans: 1,
+        exp: "R² = 0.64 means 64% of the variability in weight is accounted for by its linear relationship with height. Note: r = √0.64 = 0.8 is the correlation."
+      }
+    ],
+    interactive: "regression"
+  },
+  {
+    title: "Multisample Inference (ANOVA)",
+    subtitle: "Comparing means across multiple groups",
+    color: "--green",
+    tags: ["ANOVA","F-test","one-way","two-way","post-hoc","Kruskal-Wallis"],
+    description: "Analysis of Variance (ANOVA) extends the t-test to compare means across three or more groups. It partitions total variability into between-group and within-group components.",
+    sections: [
+      {
+        heading: "The Logic of ANOVA",
+        body: `<p>Rather than running multiple t-tests (which inflates Type I error), ANOVA asks: Is the variation <em>between</em> groups larger than what we'd expect from random sampling of a single population?</p>
+<p>F = MSB/MSW, where MSB = Between-group mean square and MSW = Within-group mean square (error).</p>`
+      },
+      {
+        heading: "One-Way ANOVA",
+        body: `<p>Partition SST = SSB + SSW. F = MSB/MSW ~ F(k−1, N−k) under H₀: all means equal. A significant F means at least one group mean differs — but not which ones.</p>`,
+        example: { label: "Example", text: "Comparing mean blood lead levels across four exposure groups (low/medium/high/very high). One-way ANOVA tests whether group means differ significantly." }
+      },
+      {
+        heading: "Post-Hoc Comparisons",
+        body: `<p>After a significant F, post-hoc tests (Tukey HSD, Bonferroni, Scheffé) identify <em>which</em> pairs of means differ while controlling the family-wise error rate. The choice of method affects power vs. control of Type I error.</p>
+<p><span class="key-term">Two-way ANOVA</span> examines main effects of two factors and their interaction. <span class="key-term">Kruskal-Wallis</span> is the nonparametric analog of one-way ANOVA.</p>`
+      }
+    ],
+    concepts: [
+      { title: "ANOVA", icon: "📊", desc: "Compares means across ≥3 groups. Partitions variance into between/within components." },
+      { title: "F-Statistic", icon: "F", desc: "F = MSB/MSW. Large F suggests between-group variation exceeds random error." },
+      { title: "SST = SSB + SSW", icon: "∑", desc: "Total SS = Between-group SS + Within-group SS." },
+      { title: "Post-Hoc Tests", icon: "🔍", desc: "Identify which group pairs differ after significant F. Control Type I error." },
+      { title: "Two-Way ANOVA", icon: "🏁", desc: "Tests two factors and their interaction simultaneously." },
+      { title: "Kruskal-Wallis", icon: "🔢", desc: "Nonparametric ANOVA. Uses ranks; no normality assumption." }
+    ],
+    formulas: [
+      { label: "F-Statistic", f: "F = MSB/MSW = [SSB/(k−1)] / [SSW/(N−k)]" },
+      { label: "Between-Group SS", f: "SSB = Σᵢ nᵢ(x̄ᵢ − x̄)²" },
+      { label: "Within-Group SS", f: "SSW = Σᵢ Σⱼ (xᵢⱼ − x̄ᵢ)²" }
+    ],
+    quiz: [
+      {
+        q: "Why is ANOVA preferred over multiple pairwise t-tests when comparing 4 groups?",
+        opts: [
+          "ANOVA is easier to compute",
+          "Multiple t-tests inflate the family-wise Type I error rate",
+          "t-tests cannot compare more than 2 groups",
+          "ANOVA is more powerful for 2 groups"
+        ],
+        ans: 1,
+        exp: "With k=4 groups, there are C(4,2)=6 pairwise t-tests. At α=0.05 each, the probability of at least one false positive ≈ 1−(0.95)⁶ ≈ 26%. ANOVA controls the overall error rate at α=0.05."
+      }
+    ],
+    interactive: "none"
+  },
+  {
+    title: "Epidemiologic Study Design",
+    subtitle: "Cohort, case-control, and logistic regression",
+    color: "--coral",
+    tags: ["cohort study","case-control","confounding","Mantel-Haenszel","logistic regression","odds ratio"],
+    description: "Epidemiologic studies investigate the causes of disease. This chapter covers major study designs and methods for controlling confounding, including the Mantel-Haenszel test and multiple logistic regression.",
+    sections: [
+      {
+        heading: "Study Designs",
+        body: `<p><span class="key-term">Prospective (cohort) study</span>: Follow exposed and unexposed subjects forward in time; measure relative risk directly.</p>
+<p><span class="key-term">Case-control study</span>: Start with diseased cases and healthy controls; look back at past exposure. Estimate odds ratio (approximates RR when disease is rare).</p>
+<p><span class="key-term">Cross-sectional study</span>: Measure exposure and disease at the same time. Efficient but cannot establish temporal order.</p>`
+      },
+      {
+        heading: "Measures of Effect",
+        body: `<p><span class="key-term">Relative Risk (RR)</span> = risk in exposed / risk in unexposed. Directly from cohort studies.</p>
+<p><span class="key-term">Odds Ratio (OR)</span> = (exposed cases × unexposed controls) / (unexposed cases × exposed controls). From case-control studies.</p>
+<p><span class="key-term">Attributable Risk (AR)</span> = risk in exposed − risk in unexposed — the excess risk due to exposure.</p>`
+      },
+      {
+        heading: "Confounding & Control",
+        body: `<p>A <span class="key-term">confounder</span> is related to both the exposure and the disease, distorting the apparent effect. Methods to control confounding: stratification (Mantel-Haenszel test), restriction, matching, and multivariable analysis.</p>
+<p><span class="key-term">Logistic regression</span> models P(disease) as a function of multiple predictors, simultaneously controlling confounders and estimating adjusted odds ratios.</p>`
+      }
+    ],
+    concepts: [
+      { title: "Cohort Study", icon: "🔭", desc: "Follow exposed/unexposed groups over time. Measures RR directly." },
+      { title: "Case-Control Study", icon: "🔍", desc: "Compare cases and controls retrospectively. Measures OR." },
+      { title: "Confounding", icon: "🌀", desc: "A third variable that distorts the exposure-disease relationship." },
+      { title: "Mantel-Haenszel", icon: "📊", desc: "Combines stratified 2×2 tables to control confounding." },
+      { title: "Logistic Regression", icon: "📈", desc: "Models binary outcomes. Adjusted OR = exp(β). Handles multiple confounders." },
+      { title: "Meta-Analysis", icon: "🔗", desc: "Combines results across multiple studies for greater statistical power." }
+    ],
+    formulas: [
+      { label: "Relative Risk", f: "RR = [a/(a+b)] / [c/(c+d)]" },
+      { label: "Odds Ratio (2×2)", f: "OR = (a·d) / (b·c)" },
+      { label: "Logistic Model", f: "log[p/(1−p)] = β₀ + β₁X₁ + β₂X₂ + ..." },
+      { label: "Adjusted OR from Logistic", f: "Adjusted OR = exp(β̂ᵢ)" }
+    ],
+    quiz: [
+      {
+        q: "A case-control study finds OR=2.5 for smoking and bladder cancer. If the disease is rare, what does this approximately equal?",
+        opts: ["AR = 1.5","RR ≈ 2.5","RR = 0.4","We cannot estimate RR"],
+        ans: 1,
+        exp: "The rare disease assumption: when disease prevalence is low (< 5–10%), the odds ratio approximates the relative risk. So OR ≈ RR ≈ 2.5 — smokers have about 2.5× the risk of bladder cancer compared to non-smokers."
+      }
+    ],
+    interactive: "none"
+  },
+  {
+    title: "Person-Time Data & Survival Analysis",
+    subtitle: "Incidence rates, Kaplan-Meier, and Cox models",
+    color: "--accent",
+    tags: ["incidence rate","survival analysis","Kaplan-Meier","log-rank test","Cox model","hazard ratio"],
+    description: "Person-time methods handle data where subjects are followed for different lengths of time. Survival analysis accounts for censoring — when the event hasn't happened by study end.",
+    sections: [
+      {
+        heading: "Person-Time and Incidence Rates",
+        body: `<p>When follow-up times vary, simple proportions are inappropriate. Instead, compute the <span class="key-term">incidence rate</span> = number of events / total person-time at risk.</p>
+<p>Units: events per person-year (or person-month). Allows fair comparison across groups with different follow-up durations.</p>`
+      },
+      {
+        heading: "Censoring & Kaplan-Meier",
+        body: `<p><span class="key-term">Censoring</span> occurs when the event hasn't happened by end of study, or subject drops out. Survival analysis properly accounts for censoring — censored observations contribute to person-time but not to event counts.</p>
+<p>The <span class="key-term">Kaplan-Meier estimator</span> provides a non-parametric estimate of the survival function S(t) = P(surviving beyond time t). It updates at each event time.</p>`,
+        example: { label: "Kaplan-Meier", text: "S(t) = Π [(nⱼ − dⱼ) / nⱼ] over all event times tⱼ ≤ t, where nⱼ = number at risk, dⱼ = number of events at time tⱼ. The curve is a step function that drops at each event time." }
+      },
+      {
+        heading: "Log-Rank Test & Cox Model",
+        body: `<p>The <span class="key-term">log-rank test</span> compares survival curves between groups — essentially a chi-square test weighting each time point by the number at risk.</p>
+<p>The <span class="key-term">Cox proportional-hazards model</span> extends to multiple predictors: h(t|X) = h₀(t) × exp(β₁X₁ + ...). The <span class="key-term">hazard ratio</span> HR = exp(β) is interpreted like a relative risk for the instantaneous event rate.</p>`
+      }
+    ],
+    concepts: [
+      { title: "Incidence Rate", icon: "⏱️", desc: "Events per person-time at risk. Accounts for varying follow-up durations." },
+      { title: "Censoring", icon: "⚠️", desc: "Event not observed by study end. Must be properly handled in analysis." },
+      { title: "Kaplan-Meier", icon: "📉", desc: "Non-parametric survival function estimator. Step function dropping at event times." },
+      { title: "Log-Rank Test", icon: "📊", desc: "Compares KM curves between groups. Chi-square based." },
+      { title: "Cox Model", icon: "📈", desc: "Proportional hazards regression. h(t|X) = h₀(t)·exp(βX). Semi-parametric." },
+      { title: "Hazard Ratio", icon: "⚖️", desc: "HR = exp(β). Ratio of instantaneous event rates between two groups." }
+    ],
+    formulas: [
+      { label: "Incidence Rate", f: "Rate = # events / total person-time at risk" },
+      { label: "Kaplan-Meier Estimator", f: "Ŝ(t) = Π_{j: tⱼ≤t} (nⱼ − dⱼ) / nⱼ" },
+      { label: "Cox Proportional Hazards", f: "h(t|X) = h₀(t) · exp(β₁X₁ + ... + βₚXₚ)" },
+      { label: "Hazard Ratio", f: "HR = exp(β̂)" }
+    ],
+    quiz: [
+      {
+        q: "In survival analysis, a 'censored' observation means:",
+        opts: [
+          "The subject had the event before the study started",
+          "The subject's event time is known exactly",
+          "The subject did not experience the event by study end (or was lost to follow-up)",
+          "The data were excluded from analysis"
+        ],
+        ans: 2,
+        exp: "Censoring means we know the subject survived at least to a certain time but don't know their exact event time — because the study ended, they withdrew, or were lost to follow-up. Survival analysis properly uses this partial information."
+      },
+      {
+        q: "A Cox model gives HR=0.6 for a treatment (vs. control). This means:",
+        opts: [
+          "Treatment increases event rate by 60%",
+          "Treatment reduces event rate by 40%",
+          "60% of treated patients survive",
+          "The treatment is not significant"
+        ],
+        ans: 1,
+        exp: "HR = 0.6 means the hazard (instantaneous event rate) in the treated group is 60% of the hazard in controls — a 40% reduction. This is equivalent to saying the treated group has 0.6 times the risk at any point in time."
+      }
+    ],
+    interactive: "none"
+  }
+];
+
+let currentChapter = 0;
+let currentTab = 'learn';
+let aiMessages = [];
+let isAITyping = false;
+
+function loadChapter(idx) {
+  currentChapter = idx;
+  document.querySelectorAll('.chapter-btn').forEach((b,i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  renderTab(currentTab);
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase().includes(tab) || 
+      (tab === 'learn' && b.textContent.includes('📖')) ||
+      (tab === 'interactive' && b.textContent.includes('🧮')) ||
+      (tab === 'quiz' && b.textContent.includes('🧪')) ||
+      (tab === 'ai' && b.textContent.includes('🤖')));
+  });
+  renderTab(tab);
+}
+
+function renderTab(tab) {
+  const area = document.getElementById('content-area');
+  const ch = CHAPTERS[currentChapter];
+  if (tab === 'learn') renderLearn(area, ch);
+  else if (tab === 'interactive') renderInteractive(area, ch);
+  else if (tab === 'quiz') renderQuiz(area, ch);
+  else if (tab === 'ai') renderAI(area, ch);
+}
+
+function renderLearn(area, ch) {
+  let html = `
+  <div class="chapter-hero">
+    <div class="chapter-badge">Chapter ${currentChapter + 1}</div>
+    <h1 class="chapter-title">${ch.title}</h1>
+    <p class="chapter-desc">${ch.description}</p>
+    <div style="margin-top:12px">${ch.tags.map(t => `<span class="pill pill-purple">${t}</span>`).join('')}</div>
+  </div>
+
+  <div class="concept-grid">
+    ${ch.concepts.map(c => `
+      <div class="concept-card" style="--card-accent: var(${ch.color})">
+        <h3><span class="card-icon">${c.icon}</span> ${c.title}</h3>
+        <p>${c.desc}</p>
+      </div>
+    `).join('')}
+  </div>
+  `;
+
+  if (ch.formulas && ch.formulas.length) {
+    html += `<div class="chapter-section">
+    <h2 class="section-heading">Key Formulas</h2>`;
+    ch.formulas.forEach(f => {
+      html += `<div class="formula-label">${f.label}</div><div class="formula-box">${f.f}</div>`;
+    });
+    html += `</div>`;
+  }
+
+  ch.sections.forEach(s => {
+    html += `<div class="chapter-section">
+    <h2 class="section-heading">${s.heading}</h2>
+    <div class="section-body">${s.body}</div>`;
+    if (s.example) {
+      html += `<div class="example-box"><div class="example-box-label">📋 ${s.example.label}</div>${s.example.text}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  area.innerHTML = html;
+}
+
+function renderInteractive(area, ch) {
+  if (ch.interactive === 'descriptive') {
+    area.innerHTML = `
+    <div class="chapter-hero">
+      <div class="chapter-badge">Interactive Explorer</div>
+      <h1 class="chapter-title">Descriptive Statistics Calculator</h1>
+      <p class="chapter-desc">Enter a comma-separated list of numbers to compute key descriptive statistics in real time.</p>
+    </div>
+    <div class="interactive-section">
+      <div class="section-title">Data Input</div>
+      <div style="margin-bottom:16px">
+        <input type="text" id="dataInput" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);font-family:var(--font-sans);font-size:14px;outline:none" 
+          placeholder="e.g. 72, 68, 80, 75, 65, 90, 78, 82, 71, 69" 
+          value="72, 68, 80, 75, 65, 90, 78, 82, 71, 69"
+          oninput="calcStats()">
+      </div>
+      <div class="stats-row" id="statsRow"></div>
+    </div>
+    <div class="interactive-section">
+      <div class="section-title">Histogram</div>
+      <canvas id="histCanvas" height="200"></canvas>
+    </div>`;
+    setTimeout(() => calcStats(), 50);
+  } else if (ch.interactive === 'normal') {
+    area.innerHTML = `
+    <div class="chapter-hero">
+      <div class="chapter-badge">Interactive Explorer</div>
+      <h1 class="chapter-title">Normal Distribution Explorer</h1>
+      <p class="chapter-desc">Adjust the mean (μ) and standard deviation (σ) to see how the normal curve changes. Observe where different z-scores fall.</p>
+    </div>
+    <div class="interactive-section">
+      <div class="section-title">Parameters</div>
+      <div class="slider-row">
+        <span class="slider-label">Mean (μ)</span>
+        <input type="range" min="-5" max="5" step="0.1" value="0" id="muSlider" oninput="updateNormal()">
+        <span class="slider-val" id="muVal">0.0</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label">Std Dev (σ)</span>
+        <input type="range" min="0.5" max="4" step="0.1" value="1" id="sigSlider" oninput="updateNormal()">
+        <span class="slider-val" id="sigVal">1.0</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label">Shade up to x =</span>
+        <input type="range" min="-4" max="4" step="0.1" value="1.96" id="xSlider" oninput="updateNormal()">
+        <span class="slider-val" id="xVal">1.96</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val" id="probVal">-</div><div class="stat-label">P(X ≤ x)</div></div>
+        <div class="stat-box"><div class="stat-val" id="zVal2">-</div><div class="stat-label">z-score</div></div>
+        <div class="stat-box"><div class="stat-val" id="pctVal">-</div><div class="stat-label">Percentile</div></div>
+      </div>
+    </div>
+    <div class="interactive-section">
+      <div class="section-title">Distribution Curve</div>
+      <canvas id="normalCanvas" height="220"></canvas>
+    </div>`;
+    setTimeout(() => updateNormal(), 50);
+  } else if (ch.interactive === 'binomial') {
+    area.innerHTML = `
+    <div class="chapter-hero">
+      <div class="chapter-badge">Interactive Explorer</div>
+      <h1 class="chapter-title">Binomial Distribution Explorer</h1>
+      <p class="chapter-desc">Explore how the Binomial distribution changes with different n and p. See its connection to the Normal approximation.</p>
+    </div>
+    <div class="interactive-section">
+      <div class="section-title">Parameters</div>
+      <div class="slider-row">
+        <span class="slider-label">n (trials)</span>
+        <input type="range" min="1" max="50" value="20" id="nSlider" oninput="updateBinom()">
+        <span class="slider-val" id="nVal">20</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label">p (probability)</span>
+        <input type="range" min="0.01" max="0.99" step="0.01" value="0.30" id="pSlider" oninput="updateBinom()">
+        <span class="slider-val" id="pVal">0.30</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val" id="bMean">-</div><div class="stat-label">Mean (np)</div></div>
+        <div class="stat-box"><div class="stat-val" id="bVar">-</div><div class="stat-label">Variance</div></div>
+        <div class="stat-box"><div class="stat-val" id="bSD">-</div><div class="stat-label">Std Dev</div></div>
+      </div>
+    </div>
+    <div class="interactive-section">
+      <div class="section-title">Probability Mass Function</div>
+      <canvas id="binomCanvas" height="220"></canvas>
+    </div>`;
+    setTimeout(() => updateBinom(), 50);
+  } else if (ch.interactive === 'bayes') {
+    area.innerHTML = `
+    <div class="chapter-hero">
+      <div class="chapter-badge">Interactive Explorer</div>
+      <h1 class="chapter-title">Bayes' Theorem & Screening Tests</h1>
+      <p class="chapter-desc">See how disease prevalence, sensitivity, and specificity combine to determine the positive predictive value of a test.</p>
+    </div>
+    <div class="interactive-section">
+      <div class="section-title">Test Parameters</div>
+      <div class="slider-row">
+        <span class="slider-label">Prevalence (%)</span>
+        <input type="range" min="0.01" max="20" step="0.01" value="1" id="prevSlider" oninput="updateBayes()">
+        <span class="slider-val" id="prevVal">1.0%</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label">Sensitivity (%)</span>
+        <input type="range" min="50" max="100" step="0.5" value="95" id="seSlider" oninput="updateBayes()">
+        <span class="slider-val" id="seVal">95.0%</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label">Specificity (%)</span>
+        <input type="range" min="50" max="100" step="0.5" value="95" id="spSlider" oninput="updateBayes()">
+        <span class="slider-val" id="spVal">95.0%</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val" id="ppvVal">-</div><div class="stat-label">PPV</div></div>
+        <div class="stat-box"><div class="stat-val" id="npvVal">-</div><div class="stat-label">NPV</div></div>
+        <div class="stat-box"><div class="stat-val" id="fprVal">-</div><div class="stat-label">False Pos Rate</div></div>
+        <div class="stat-box"><div class="stat-val" id="fnrVal">-</div><div class="stat-label">False Neg Rate</div></div>
+      </div>
+    </div>
+    <div class="interactive-section">
+      <div class="section-title">Confusion Matrix (per 10,000 people)</div>
+      <canvas id="bayesCanvas" height="240"></canvas>
+    </div>`;
+    setTimeout(() => updateBayes(), 50);
+  } else if (ch.interactive === 'ci') {
+    area.innerHTML = `
+    <div class="chapter-hero">
+      <div class="chapter-badge">Interactive Explorer</div>
+      <h1 class="chapter-title">Confidence Interval Simulator</h1>
+      <p class="chapter-desc">Simulate taking many samples from a population and see how the 95% CI varies. Observe what fraction of intervals capture the true mean.</p>
+    </div>
+    <div class="interactive-section">
+      <div class="section-title">Simulation Settings</div>
+      <div class="slider-row">
+        <span class="slider-label">Sample Size (n)</span>
+        <input type="range" min="5" max="100" value="20" id="ciNSlider" oninput="updateCI()">
+        <span class="slider-val" id="ciNVal">20</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label">True Mean (μ)</span>
+        <input type="range" min="50" max="150" value="100" id="ciMuSlider" oninput="updateCI()">
+        <span class="slider-val" id="ciMuVal">100</span>
+      </div>
+      <button onclick="simulateCIs()" style="background:var(--accent);border:none;border-radius:8px;padding:10px 20px;color:white;font-family:var(--font-sans);font-size:13px;font-weight:500;cursor:pointer;margin-bottom:12px">▶ Simulate 30 CIs</button>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val" id="ciCaptureRate">-</div><div class="stat-label">Capture Rate</div></div>
+        <div class="stat-box"><div class="stat-val" id="ciAvgWidth">-</div><div class="stat-label">Avg CI Width</div></div>
+      </div>
+    </div>
+    <div class="interactive-section">
+      <div class="section-title">Simulated 95% Confidence Intervals</div>
+      <canvas id="ciCanvas" height="300"></canvas>
+    </div>`;
+    setTimeout(() => simulateCIs(), 100);
+  } else if (ch.interactive === 'regression') {
+    area.innerHTML = `
+    <div class="chapter-hero">
+      <div class="chapter-badge">Interactive Explorer</div>
+      <h1 class="chapter-title">Linear Regression Explorer</h1>
+      <p class="chapter-desc">Click on the canvas to add data points. The least-squares regression line fits automatically. See how R² changes.</p>
+    </div>
+    <div class="interactive-section">
+      <div class="section-title">Add Points (click on chart)</div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val" id="regSlope">-</div><div class="stat-label">Slope (β₁)</div></div>
+        <div class="stat-box"><div class="stat-val" id="regIntercept">-</div><div class="stat-label">Intercept (β₀)</div></div>
+        <div class="stat-box"><div class="stat-val" id="regR2">-</div><div class="stat-label">R²</div></div>
+        <div class="stat-box"><div class="stat-val" id="regR">-</div><div class="stat-label">r</div></div>
+      </div>
+      <button onclick="clearReg()" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;color:var(--text2);font-family:var(--font-sans);font-size:12px;cursor:pointer;margin-top:8px">Clear Points</button>
+    </div>
+    <div class="interactive-section">
+      <canvas id="regCanvas" height="280" style="cursor:crosshair"></canvas>
+    </div>`;
+    setTimeout(() => initRegression(), 50);
+  } else {
+    area.innerHTML = `
+    <div class="chapter-hero">
+      <div class="chapter-badge">Interactive Explorer</div>
+      <h1 class="chapter-title">${CHAPTERS[currentChapter].title}</h1>
+      <p class="chapter-desc">This chapter's interactive visualizations are best explored through the AI Tutor tab. Ask it to explain any concept with examples!</p>
+    </div>
+    <div style="text-align:center;padding:60px 20px">
+      <div style="font-size:60px;margin-bottom:16px">🤖</div>
+      <h3 style="color:var(--text);margin-bottom:8px;font-weight:500">Try the AI Tutor</h3>
+      <p style="color:var(--text2);margin-bottom:24px">Ask the AI to walk you through concepts, work examples, or quiz you on this chapter.</p>
+      <button onclick="switchTab('ai')" style="background:var(--accent);border:none;border-radius:8px;padding:12px 24px;color:white;font-family:var(--font-sans);font-size:14px;font-weight:500;cursor:pointer">Open AI Tutor →</button>
+    </div>`;
+  }
+}
+
+function renderQuiz(area, ch) {
+  if (!ch.quiz || ch.quiz.length === 0) {
+    area.innerHTML = `<div style="text-align:center;padding:80px 20px"><div style="font-size:48px;margin-bottom:16px">📝</div><p style="color:var(--text2)">Quiz for this chapter coming soon. Try the AI Tutor for custom quizzing!</p></div>`;
+    return;
+  }
+  let html = `
+  <div class="chapter-hero">
+    <div class="chapter-badge">Quiz — Chapter ${currentChapter + 1}</div>
+    <h1 class="chapter-title">${ch.title}</h1>
+    <p class="chapter-desc">Test your understanding. Click an answer to see an explanation.</p>
+  </div>`;
+
+  ch.quiz.forEach((q, qi) => {
+    html += `
+    <div class="quiz-card" id="qcard-${qi}">
+      <p class="quiz-question"><strong>Q${qi+1}.</strong> ${q.q}</p>
+      <div class="quiz-options">
+        ${q.opts.map((opt, oi) => `
+          <button class="quiz-opt" id="qopt-${qi}-${oi}" onclick="answerQuiz(${qi}, ${oi}, ${q.ans})">${String.fromCharCode(65+oi)}. ${opt}</button>
+        `).join('')}
+      </div>
+      <div class="quiz-explanation" id="qexp-${qi}">
+        <strong>Explanation:</strong> ${q.exp}
+      </div>
+    </div>`;
+  });
+
+  area.innerHTML = html;
+}
+
+function answerQuiz(qi, oi, correct) {
+  const opts = document.querySelectorAll(`#qcard-${qi} .quiz-opt`);
+  opts.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    else if (i === oi && oi !== correct) btn.classList.add('wrong');
+  });
+  document.getElementById(`qexp-${qi}`).classList.add('show');
+}
+
+function renderAI(area, ch) {
+  area.innerHTML = `<div id="ai-section">
+  <div class="ai-messages" id="aiMessages">
+    <div class="msg">
+      <div class="msg-avatar ai">AI</div>
+      <div class="msg-body">
+        <div class="msg-name">Biostatistics Tutor</div>
+        <div class="msg-text">
+          <p>Hi! I'm your biostatistics tutor. I'm here to help you master <strong>${ch.title}</strong>.</p>
+          <p>I can explain concepts, work through examples, clarify formulas, or quiz you. What would you like to explore?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="quick-questions" id="quickQ">
+    <button class="qq-btn" onclick="sendQuickQ('Explain the key concepts of this chapter simply')">Explain key concepts</button>
+    <button class="qq-btn" onclick="sendQuickQ('Give me a medical example for this chapter')">Medical example</button>
+    <button class="qq-btn" onclick="sendQuickQ('Walk me through the most important formula in this chapter')">Key formula walkthrough</button>
+    <button class="qq-btn" onclick="sendQuickQ('Quiz me on this chapter with a question')">Quiz me!</button>
+    <button class="qq-btn" onclick="sendQuickQ('What are common mistakes students make in this topic?')">Common mistakes</button>
+  </div>
+  <div class="ai-input-area">
+    <textarea class="ai-input" id="aiInput" placeholder="Ask anything about ${ch.title}..." rows="1"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAIMessage()}"
+      oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
+    <button class="ai-send-btn" id="aiSendBtn" onclick="sendAIMessage()">Send</button>
+  </div>
+  </div>`;
+}
+
+function sendQuickQ(q) {
+  document.getElementById('aiInput').value = q;
+  sendAIMessage();
+}
+
+async function sendAIMessage() {
+  if (isAITyping) return;
+  const input = document.getElementById('aiInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  input.style.height = 'auto';
+  addMsg('user', 'You', msg);
+  aiMessages.push({ role: 'user', content: msg });
+  isAITyping = true;
+  document.getElementById('aiSendBtn').disabled = true;
+  addTypingIndicator();
+  const ch = CHAPTERS[currentChapter];
+  const systemPrompt = `You are an expert biostatistics tutor teaching from "Fundamentals of Biostatistics" 7th Edition by Bernard Rosner. The student is currently studying Chapter ${currentChapter + 1}: "${ch.title}" — ${ch.description}.
+
+Key topics in this chapter: ${ch.tags.join(', ')}.
+
+Teach in a clear, friendly, encouraging style. Use medical examples when possible. If explaining formulas, break them down step by step. If the student seems confused, try a different approach. Use bold for key terms. Keep responses concise but complete. When appropriate, refer to other chapters in the book.`;
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: aiMessages.slice(-12)
+      })
+    });
+    const data = await response.json();
+    const reply = data.content.map(b => b.text || '').join('');
+    removeTypingIndicator();
+    aiMessages.push({ role: 'assistant', content: reply });
+    addMsg('ai', 'AI Tutor', reply);
+  } catch (e) {
+    removeTypingIndicator();
+    addMsg('ai', 'AI Tutor', 'Sorry, I had trouble connecting. Please try again in a moment.');
+  }
+  isAITyping = false;
+  document.getElementById('aiSendBtn').disabled = false;
+}
+
+function addMsg(type, name, text) {
+  const box = document.getElementById('aiMessages');
+  const div = document.createElement('div');
+  div.className = 'msg';
+  const formattedText = text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .split('\n\n').map(p => `<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+  div.innerHTML = `
+    <div class="msg-avatar ${type}">${type === 'ai' ? 'AI' : 'U'}</div>
+    <div class="msg-body">
+      <div class="msg-name">${name}</div>
+      <div class="msg-text">${formattedText}</div>
+    </div>`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function addTypingIndicator() {
+  const box = document.getElementById('aiMessages');
+  const div = document.createElement('div');
+  div.className = 'msg';
+  div.id = 'typingMsg';
+  div.innerHTML = `<div class="msg-avatar ai">AI</div>
+    <div class="msg-body">
+      <div class="msg-name">AI Tutor</div>
+      <div class="typing-indicator">
+        <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+      </div>
+    </div>`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function removeTypingIndicator() {
+  const t = document.getElementById('typingMsg');
+  if (t) t.remove();
+}
+
+/* ===== INTERACTIVE FUNCTIONS ===== */
+
+function calcStats() {
+  const raw = document.getElementById('dataInput').value;
+  const nums = raw.split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x));
+  if (nums.length < 2) return;
+  const n = nums.length;
+  const mean = nums.reduce((a,b) => a+b, 0) / n;
+  const sorted = [...nums].sort((a,b) => a-b);
+  const median = n % 2 === 0 ? (sorted[n/2-1]+sorted[n/2])/2 : sorted[Math.floor(n/2)];
+  const variance = nums.reduce((a,b) => a + (b-mean)**2, 0) / (n-1);
+  const sd = Math.sqrt(variance);
+  const range = sorted[n-1] - sorted[0];
+  const cv = (sd/mean*100);
+
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-box"><div class="stat-val">${mean.toFixed(2)}</div><div class="stat-label">Mean</div></div>
+    <div class="stat-box"><div class="stat-val">${median.toFixed(2)}</div><div class="stat-label">Median</div></div>
+    <div class="stat-box"><div class="stat-val">${sd.toFixed(2)}</div><div class="stat-label">Std Dev</div></div>
+    <div class="stat-box"><div class="stat-val">${variance.toFixed(2)}</div><div class="stat-label">Variance</div></div>
+    <div class="stat-box"><div class="stat-val">${range.toFixed(2)}</div><div class="stat-label">Range</div></div>
+    <div class="stat-box"><div class="stat-val">${cv.toFixed(1)}%</div><div class="stat-label">CV</div></div>`;
+  drawHistogram(nums);
+}
+
+function drawHistogram(data) {
+  const canvas = document.getElementById('histCanvas');
+  if (!canvas) return;
+  canvas.width = canvas.offsetWidth * 2;
+  canvas.height = 400;
+  canvas.style.height = '200px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2,2);
+  const W = canvas.width/2, H = canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const bins = 8;
+  const min = Math.min(...data), max = Math.max(...data);
+  const bw = (max-min)/bins;
+  const counts = Array(bins).fill(0);
+  data.forEach(v => {
+    const bi = Math.min(Math.floor((v-min)/bw), bins-1);
+    counts[bi]++;
+  });
+  const maxC = Math.max(...counts);
+  const pad = {t:16, r:16, b:40, l:40};
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const barW = plotW / bins - 4;
+  counts.forEach((c, i) => {
+    const x = pad.l + i * (plotW/bins) + 2;
+    const h = (c/maxC) * plotH;
+    const y = pad.t + plotH - h;
+    ctx.fillStyle = 'rgba(124,106,247,0.6)';
+    ctx.strokeStyle = 'rgba(124,106,247,0.9)';
+    ctx.lineWidth = 1;
+    ctx.fillRect(x, y, barW, h);
+    ctx.strokeRect(x, y, barW, h);
+    const label = (min + i*bw).toFixed(0);
+    ctx.fillStyle = 'rgba(153,149,176,0.8)';
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, x + barW/2, H - 8);
+  });
+  for (let i=0;i<=maxC;i++) {
+    if (i % Math.max(1,Math.ceil(maxC/4)) === 0) {
+      const y = pad.t + plotH - (i/maxC)*plotH;
+      ctx.fillStyle = 'rgba(153,149,176,0.6)';
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(i, pad.l - 6, y + 4);
+    }
+  }
+}
+
+function normalPDF(x, mu, sigma) {
+  return Math.exp(-0.5*((x-mu)/sigma)**2) / (sigma * Math.sqrt(2*Math.PI));
+}
+
+function normalCDF(x) {
+  const a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;
+  const sign = x < 0 ? -1 : 1;
+  x = Math.abs(x)/Math.sqrt(2);
+  const t = 1/(1+p*x);
+  const y = 1 - (((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);
+  return 0.5*(1+sign*y);
+}
+
+function updateNormal() {
+  const mu = parseFloat(document.getElementById('muSlider').value);
+  const sig = parseFloat(document.getElementById('sigSlider').value);
+  const xv = parseFloat(document.getElementById('xSlider').value);
+  document.getElementById('muVal').textContent = mu.toFixed(1);
+  document.getElementById('sigVal').textContent = sig.toFixed(1);
+  document.getElementById('xVal').textContent = xv.toFixed(2);
+  const z = (xv - mu)/sig;
+  const prob = normalCDF(z);
+  document.getElementById('probVal').textContent = prob.toFixed(4);
+  document.getElementById('zVal2').textContent = z.toFixed(2);
+  document.getElementById('pctVal').textContent = (prob*100).toFixed(1)+'%';
+  drawNormal(mu, sig, xv);
+}
+
+function drawNormal(mu, sig, xv) {
+  const canvas = document.getElementById('normalCanvas');
+  if (!canvas) return;
+  canvas.width = canvas.offsetWidth * 2;
+  canvas.height = 440;
+  canvas.style.height = '220px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2,2);
+  const W = canvas.width/2, H = canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const pad = {t:16, r:16, b:36, l:20};
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const xMin = mu - 4*sig, xMax = mu + 4*sig;
+  const toX = v => pad.l + (v - xMin)/(xMax - xMin) * plotW;
+  const maxY = normalPDF(mu, mu, sig);
+  const toY = v => pad.t + plotH - (v/maxY) * plotH;
+  // shade area
+  ctx.beginPath();
+  ctx.moveTo(toX(xMin), toY(0));
+  for (let i=0;i<=300;i++) {
+    const x = xMin + i*(xMax-xMin)/300;
+    if (x <= xv) {
+      ctx.lineTo(toX(x), toY(normalPDF(x, mu, sig)));
+    }
+  }
+  ctx.lineTo(toX(Math.min(xv, xMax)), toY(0));
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(124,106,247,0.25)';
+  ctx.fill();
+  // curve
+  ctx.beginPath();
+  for (let i=0;i<=500;i++) {
+    const x = xMin + i*(xMax-xMin)/500;
+    const y = normalPDF(x, mu, sig);
+    if (i===0) ctx.moveTo(toX(x), toY(y));
+    else ctx.lineTo(toX(x), toY(y));
+  }
+  ctx.strokeStyle = 'rgba(165,148,255,0.9)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  // x-axis
+  ctx.strokeStyle = 'rgba(153,149,176,0.3)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t + plotH);
+  ctx.lineTo(pad.l + plotW, pad.t + plotH);
+  ctx.stroke();
+  // vertical line at xv
+  ctx.strokeStyle = 'rgba(41,212,168,0.7)';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([4,3]);
+  ctx.beginPath();
+  ctx.moveTo(toX(xv), pad.t);
+  ctx.lineTo(toX(xv), pad.t + plotH);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // labels
+  [-3,-2,-1,0,1,2,3].forEach(z => {
+    const x = mu + z*sig;
+    if (x < xMin || x > xMax) return;
+    ctx.fillStyle = 'rgba(153,149,176,0.7)';
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText((z===0?'μ':z+'σ'), toX(x), H - 8);
+  });
+}
+
+function updateBinom() {
+  const n = parseInt(document.getElementById('nSlider').value);
+  const p = parseFloat(document.getElementById('pSlider').value);
+  document.getElementById('nVal').textContent = n;
+  document.getElementById('pVal').textContent = p.toFixed(2);
+  document.getElementById('bMean').textContent = (n*p).toFixed(2);
+  document.getElementById('bVar').textContent = (n*p*(1-p)).toFixed(2);
+  document.getElementById('bSD').textContent = Math.sqrt(n*p*(1-p)).toFixed(2);
+  drawBinom(n, p);
+}
+
+function binomPMF(n, k, p) {
+  if (k < 0 || k > n) return 0;
+  let logC = 0;
+  for (let i=0;i<k;i++) logC += Math.log(n-i) - Math.log(i+1);
+  return Math.exp(logC + k*Math.log(p) + (n-k)*Math.log(1-p));
+}
+
+function drawBinom(n, p) {
+  const canvas = document.getElementById('binomCanvas');
+  if (!canvas) return;
+  canvas.width = canvas.offsetWidth * 2;
+  canvas.height = 440;
+  canvas.style.height = '220px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2,2);
+  const W = canvas.width/2, H = canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const probs = [];
+  for (let k=0;k<=n;k++) probs.push(binomPMF(n,k,p));
+  const maxP = Math.max(...probs);
+  const pad = {t:16,r:16,b:36,l:20};
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const barW = Math.max(2, plotW/(n+1) - 1);
+  probs.forEach((prob, k) => {
+    const x = pad.l + k*(plotW/(n+1)) + 1;
+    const bh = (prob/maxP) * plotH;
+    const y = pad.t + plotH - bh;
+    ctx.fillStyle = 'rgba(240,184,64,0.55)';
+    ctx.strokeStyle = 'rgba(240,184,64,0.9)';
+    ctx.lineWidth = 1;
+    ctx.fillRect(x, y, barW, bh);
+    ctx.strokeRect(x, y, barW, bh);
+  });
+  ctx.strokeStyle = 'rgba(153,149,176,0.3)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t+plotH);
+  ctx.lineTo(pad.l+plotW, pad.t+plotH);
+  ctx.stroke();
+  const step = Math.max(1, Math.ceil(n/10));
+  for (let k=0;k<=n;k+=step) {
+    const x = pad.l + k*(plotW/(n+1)) + barW/2;
+    ctx.fillStyle = 'rgba(153,149,176,0.7)';
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(k, x, H-8);
+  }
+}
+
+function updateBayes() {
+  const prev = parseFloat(document.getElementById('prevSlider').value)/100;
+  const se = parseFloat(document.getElementById('seSlider').value)/100;
+  const sp = parseFloat(document.getElementById('spSlider').value)/100;
+  document.getElementById('prevVal').textContent = (prev*100).toFixed(2)+'%';
+  document.getElementById('seVal').textContent = (se*100).toFixed(1)+'%';
+  document.getElementById('spVal').textContent = (sp*100).toFixed(1)+'%';
+  const ppv = (se*prev) / (se*prev + (1-sp)*(1-prev));
+  const npv = (sp*(1-prev)) / ((1-se)*prev + sp*(1-prev));
+  const fpr = 1-sp;
+  const fnr = 1-se;
+  document.getElementById('ppvVal').textContent = (ppv*100).toFixed(1)+'%';
+  document.getElementById('npvVal').textContent = (npv*100).toFixed(1)+'%';
+  document.getElementById('fprVal').textContent = (fpr*100).toFixed(1)+'%';
+  document.getElementById('fnrVal').textContent = (fnr*100).toFixed(1)+'%';
+  drawBayes(prev, se, sp);
+}
+
+function drawBayes(prev, se, sp) {
+  const canvas = document.getElementById('bayesCanvas');
+  if (!canvas) return;
+  canvas.width = canvas.offsetWidth * 2;
+  canvas.height = 480;
+  canvas.style.height = '240px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2,2);
+  const W = canvas.width/2, H = canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const N = 10000;
+  const D = Math.round(prev*N);
+  const nD = N - D;
+  const TP = Math.round(se*D), FN = D - TP;
+  const TN = Math.round(sp*nD), FP = nD - TN;
+  const boxW = (W-80)/2 - 8, boxH = (H-80)/2 - 8;
+  const cells = [
+    { label: 'True Positives', val: TP, x: 72, y: 48, color: 'rgba(41,212,168,0.3)', stroke: 'rgba(41,212,168,0.7)' },
+    { label: 'False Positives', val: FP, x: 72+boxW+16, y: 48, color: 'rgba(240,96,96,0.25)', stroke: 'rgba(240,96,96,0.6)' },
+    { label: 'False Negatives', val: FN, x: 72, y: 48+boxH+16, color: 'rgba(240,184,64,0.25)', stroke: 'rgba(240,184,64,0.6)' },
+    { label: 'True Negatives', val: TN, x: 72+boxW+16, y: 48+boxH+16, color: 'rgba(96,160,240,0.25)', stroke: 'rgba(96,160,240,0.6)' }
+  ];
+  ctx.font = '11px sans-serif';
+  ctx.fillStyle = 'rgba(153,149,176,0.7)';
+  ctx.textAlign = 'center';
+  ctx.fillText('Test Positive', 72 + boxW/2, 38);
+  ctx.fillText('Test Negative', 72 + boxW + 16 + boxW/2, 38);
+  ctx.textAlign = 'right';
+  ctx.fillText('Disease +', 68, 48+boxH/2+4);
+  ctx.fillText('Disease −', 68, 48+boxH+16+boxH/2+4);
+  cells.forEach(c => {
+    ctx.fillStyle = c.color;
+    ctx.strokeStyle = c.stroke;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(c.x, c.y, boxW, boxH, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(232,230,240,0.9)';
+    ctx.font = '18px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(c.val.toLocaleString(), c.x+boxW/2, c.y+boxH/2-4);
+    ctx.fillStyle = 'rgba(153,149,176,0.7)';
+    ctx.font = '10px sans-serif';
+    ctx.fillText(c.label, c.x+boxW/2, c.y+boxH/2+14);
+  });
+}
+
+let ciData = [];
+
+function updateCI() {
+  const n = parseInt(document.getElementById('ciNSlider').value);
+  const mu = parseInt(document.getElementById('ciMuSlider').value);
+  document.getElementById('ciNVal').textContent = n;
+  document.getElementById('ciMuVal').textContent = mu;
+}
+
+function simulateCIs() {
+  const n = parseInt(document.getElementById('ciNSlider').value);
+  const mu = parseInt(document.getElementById('ciMuSlider').value);
+  const sigma = 20;
+  ciData = [];
+  for (let i=0;i<30;i++) {
+    let sum=0, sum2=0;
+    const sample = Array.from({length:n}, () => mu + sigma*(Math.sqrt(-2*Math.log(Math.random()))*Math.cos(2*Math.PI*Math.random())));
+    const xbar = sample.reduce((a,b)=>a+b,0)/n;
+    const s = Math.sqrt(sample.reduce((a,b)=>a+(b-xbar)**2,0)/(n-1));
+    const se = s/Math.sqrt(n);
+    const t = 2.045;
+    ciData.push({ lo: xbar-t*se, hi: xbar+t*se, xbar });
+  }
+  const captured = ciData.filter(c => c.lo <= mu && c.hi >= mu).length;
+  const avgW = ciData.reduce((a,c)=>a+(c.hi-c.lo),0)/30;
+  document.getElementById('ciCaptureRate').textContent = Math.round(captured/30*100)+'%';
+  document.getElementById('ciAvgWidth').textContent = avgW.toFixed(1);
+  drawCIs(mu);
+}
+
+function drawCIs(mu) {
+  const canvas = document.getElementById('ciCanvas');
+  if (!canvas) return;
+  canvas.width = canvas.offsetWidth * 2;
+  canvas.height = 600;
+  canvas.style.height = '300px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2,2);
+  const W = canvas.width/2, H = canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const allVals = ciData.flatMap(c => [c.lo, c.hi]);
+  const xMin = Math.min(...allVals, mu)-5, xMax = Math.max(...allVals, mu)+5;
+  const pad = {t:8,r:16,b:24,l:16};
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const toX = v => pad.l + (v-xMin)/(xMax-xMin)*plotW;
+  const rowH = plotH/30;
+  ciData.forEach((ci, i) => {
+    const y = pad.t + (i+0.5)*rowH;
+    const captured = ci.lo <= mu && ci.hi >= mu;
+    ctx.strokeStyle = captured ? 'rgba(41,212,168,0.8)' : 'rgba(240,96,96,0.8)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(toX(ci.lo), y);
+    ctx.lineTo(toX(ci.hi), y);
+    ctx.stroke();
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.beginPath();
+    ctx.arc(toX(ci.xbar), y, 2, 0, 2*Math.PI);
+    ctx.fill();
+  });
+  ctx.strokeStyle = 'rgba(124,106,247,0.9)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([4,3]);
+  ctx.beginPath();
+  ctx.moveTo(toX(mu), pad.t);
+  ctx.lineTo(toX(mu), pad.t+plotH);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(124,106,247,0.8)';
+  ctx.font = '11px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('True μ='+mu, toX(mu), H-6);
+}
+
+let regPoints = [];
+let regCanvas;
+
+function initRegression() {
+  regCanvas = document.getElementById('regCanvas');
+  if (!regCanvas) return;
+  regCanvas.addEventListener('click', e => {
+    const rect = regCanvas.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) / rect.width;
+    const sy = (e.clientY - rect.top) / rect.height;
+    regPoints.push({ sx, sy });
+    drawReg();
+    updateRegStats();
+  });
+  regCanvas.width = regCanvas.offsetWidth * 2;
+  regCanvas.height = 560;
+  regCanvas.style.height = '280px';
+  drawReg();
+}
+
+function clearReg() {
+  regPoints = [];
+  drawReg();
+  document.getElementById('regSlope').textContent = '-';
+  document.getElementById('regIntercept').textContent = '-';
+  document.getElementById('regR2').textContent = '-';
+  document.getElementById('regR').textContent = '-';
+}
+
+function drawReg() {
+  const canvas = document.getElementById('regCanvas');
+  if (!canvas) return;
+  canvas.width = canvas.offsetWidth * 2;
+  canvas.height = 560;
+  canvas.style.height = '280px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2,2);
+  const W = canvas.width/2, H = canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const pad = {t:16,r:16,b:40,l:40};
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  // axes
+  ctx.strokeStyle = 'rgba(153,149,176,0.2)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(pad.l, pad.t, plotW, plotH);
+  // grid
+  for (let i=1;i<5;i++) {
+    const x = pad.l + i*plotW/5;
+    const y = pad.t + i*plotH/5;
+    ctx.beginPath(); ctx.moveTo(x,pad.t); ctx.lineTo(x,pad.t+plotH); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+plotW,y); ctx.stroke();
+  }
+  const toCanvasX = sx => pad.l + sx * plotW;
+  const toCanvasY = sy => pad.t + sy * plotH;
+  // points
+  regPoints.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(toCanvasX(p.sx), toCanvasY(p.sy), 4, 0, 2*Math.PI);
+    ctx.fillStyle = 'rgba(165,148,255,0.8)';
+    ctx.fill();
+  });
+  // regression line
+  if (regPoints.length >= 2) {
+    const xs = regPoints.map(p => p.sx);
+    const ys = regPoints.map(p => p.sy);
+    const n = xs.length;
+    const xbar = xs.reduce((a,b)=>a+b,0)/n;
+    const ybar = ys.reduce((a,b)=>a+b,0)/n;
+    const ssxy = xs.reduce((a,_,i)=>a+(xs[i]-xbar)*(ys[i]-ybar),0);
+    const ssx = xs.reduce((a,_,i)=>a+(xs[i]-xbar)**2,0);
+    const b1 = ssxy/ssx;
+    const b0 = ybar - b1*xbar;
+    ctx.strokeStyle = 'rgba(41,212,168,0.9)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(toCanvasX(0), toCanvasY(b0));
+    ctx.lineTo(toCanvasX(1), toCanvasY(b0+b1));
+    ctx.stroke();
+  }
+  // axis labels
+  ctx.fillStyle = 'rgba(153,149,176,0.6)';
+  ctx.font = '11px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('X', pad.l + plotW/2, H - 6);
+  ctx.save(); ctx.translate(10, pad.t + plotH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('Y', 0, 0); ctx.restore();
+}
+
+function updateRegStats() {
+  if (regPoints.length < 2) return;
+  const xs = regPoints.map(p => p.sx);
+  const ys = regPoints.map(p => p.sy);
+  const n = xs.length;
+  const xbar = xs.reduce((a,b)=>a+b,0)/n;
+  const ybar = ys.reduce((a,b)=>a+b,0)/n;
+  const ssxy = xs.reduce((a,_,i)=>a+(xs[i]-xbar)*(ys[i]-ybar),0);
+  const ssx = xs.reduce((a,_,i)=>a+(xs[i]-xbar)**2,0);
+  const ssy = ys.reduce((a,_,i)=>a+(ys[i]-ybar)**2,0);
+  const b1 = ssxy/ssx;
+  const b0 = ybar - b1*xbar;
+  const r = ssxy / Math.sqrt(ssx*ssy);
+  const r2 = r**2;
+  document.getElementById('regSlope').textContent = b1.toFixed(3);
+  document.getElementById('regIntercept').textContent = b0.toFixed(3);
+  document.getElementById('regR2').textContent = r2.toFixed(3);
+  document.getElementById('regR').textContent = r.toFixed(3);
+}
+
+// Initial render
+renderTab('learn');
+</script>
+</body>
+</html>
